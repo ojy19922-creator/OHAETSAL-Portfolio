@@ -1,0 +1,51 @@
+@charset "UTF-8";
+
+/* ---------- 치지직 · 한게임 오퍼월 상세 페이지 전용 (style.css, detail.css 다음에 연결) ---------- */
+
+.detail-page .media { padding: 16px; text-align: center; }
+
+/* 데모 버튼: 위아래 간격 */
+.detail-page .ch-demo { margin-top: 24px; }
+.detail-page .ch-demo + .ch-hero { margin-top: 24px; }
+.detail-page .ch-note { margin: 12px 0 0; color: var(--text-sub-strong); font: 400 .8125rem/1.25rem var(--font-sans); }
+
+/* 담당 범위, 구현 기준: 선과 여백으로만 나눠요 */
+.detail-page .ch-rows { margin: var(--gap-media, 24px) 0 0; border-top: 1px solid var(--line); }
+.detail-page .ch-rows > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 4px 16px; padding: 16px 0; border-bottom: 1px solid var(--line); font: 400 .875rem/1.375rem var(--font-sans); }
+.detail-page .ch-rows dt { color: #0c131b; font-weight: 600; }
+.detail-page .ch-rows dd { margin: 0; color: var(--text-body); }
+.detail-page .ch-rows strong { display: block; color: #0c131b; }
+
+/* 협업 과정 5단계 */
+.detail-page .ch-flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: var(--gap-media, 24px) 0 0; padding: 0; list-style: none; }
+.detail-page .ch-flow li { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 16px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text-sub-strong); font: 400 .75rem/1.125rem var(--font-sans); }
+.detail-page .ch-flow li::marker { content: ""; }
+.detail-page .ch-flow span { color: var(--text-sub); }
+.detail-page .ch-flow strong { color: #0c131b; font: 600 .875rem/1.25rem var(--font-sans); }
+.detail-page .ch-flow .is-mine { border-color: transparent; background: #eff2f6; }
+
+/* PC 화면 프레임: 다른 상세와 같은 모양 (프레임은 detail.css의 .dv-*) */
+.detail-page .ch-device .dv-panel { width: 100%; margin-top: 0; }
+.detail-page .ch-device .dv-dots i:nth-child(1) { background: #FF5F57; }
+.detail-page .ch-device .dv-dots i:nth-child(2) { background: #FEBC2E; }
+.detail-page .ch-device .dv-dots i:nth-child(3) { background: #28C840; }
+.detail-page .ch-device .dv-screen img { display: block; width: 100%; height: auto; }
+
+/* 화면 비교: 3칸(해상도), 2칸(다크·라이트) */
+.detail-page .ch-trio, .detail-page .ch-duo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: var(--gap-media, 24px); }
+.detail-page .ch-duo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.detail-page .ch-tile { aspect-ratio: auto; margin-top: 0; padding: 8px; }
+.detail-page .ch-tile img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.detail-page .ch-tile--modal { padding: 24px; }
+.detail-page .ch-tile--modal img { max-width: 240px; margin-inline: auto; }
+.detail-page .ch-fig { min-width: 0; margin: 0; }
+.detail-page .ch-fig figcaption { margin-top: 12px; color: var(--text-sub-strong); font: 400 .8125rem/1.25rem var(--font-sans); }
+.detail-page .ch-fig strong { display: block; margin-bottom: 2px; color: #0c131b; font: 600 .875rem/1.25rem var(--font-sans); }
+
+@media (max-width: 640px) {
+  .detail-page .ch-rows > div, .detail-page .ch-flow, .detail-page .ch-trio, .detail-page .ch-duo { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 다크·라이트 주요 컬러 표 */
+.detail-page .ch-color { margin-top: var(--gap-media, 24px); }
+.detail-page .ch-color td i { display: inline-block; width: 14px; height: 14px; margin-right: 8px; border: 1px solid rgba(0, 0, 0, .12); border-radius: 4px; vertical-align: -2px; }

@@ -1,0 +1,75 @@
+@charset "UTF-8";
+
+/* ---------- NHpay 할인쿠폰 상세 페이지 전용 (style.css, detail.css 다음에 연결) ---------- */
+
+.detail-page .media { padding: 16px; text-align: center; }
+
+/* 데모 버튼: 위아래 간격 */
+.detail-page .nh-demo { margin-top: 24px; }
+.detail-page .nh-demo + .nh-hero { margin-top: 24px; }
+
+/* 전략, 바뀐 점: 선과 여백으로만 나눠요 */
+.detail-page .nh-rows { margin: var(--gap-media, 24px) 0 0; border-top: 1px solid var(--line); }
+.detail-page .nh-rows > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 4px 16px; padding: 16px 0; border-bottom: 1px solid var(--line); font: 400 .875rem/1.375rem var(--font-sans); }
+.detail-page .nh-rows dt { color: #0c131b; font-weight: 600; }
+.detail-page .nh-rows dd { margin: 0; color: var(--text-body); }
+.detail-page .nh-rows strong { display: block; color: #0c131b; }
+
+/* 레퍼런스 4장: 누르면 전체가 열려요 */
+.detail-page .nh-refs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; aspect-ratio: auto; padding: 16px; }
+.detail-page .nh-refs .zoom { min-width: 0; }
+.detail-page .nh-refs img { display: block; width: 100%; height: auto; border-radius: 8px; }
+
+/* 화면 비교: 3칸, 2칸 */
+.detail-page .nh-trio, .detail-page .nh-duo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: var(--gap-media, 24px); }
+.detail-page .nh-duo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.detail-page .nh-tile { aspect-ratio: auto; margin-top: 0; padding: 8px; }
+.detail-page .nh-tile img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.detail-page .nh-duo .nh-tile { padding: 24px; }
+.detail-page .nh-duo .nh-tile img { max-width: 240px; margin-inline: auto; }
+.detail-page .nh-fig { min-width: 0; margin: 0; }
+.detail-page .nh-fig figcaption { margin-top: 12px; color: var(--text-sub-strong); font: 400 .8125rem/1.25rem var(--font-sans); }
+.detail-page .nh-fig strong { display: block; margin-bottom: 2px; color: #0c131b; font: 600 .875rem/1.25rem var(--font-sans); }
+
+/* 사용 영상: 다른 상세와 같은 모바일 프레임 */
+.detail-page .nh-video .dv-panel { width: min(100%, 300px); margin-top: 0; }
+.detail-page .nh-video .dv-dots i:nth-child(1) { background: #FF5F57; }
+.detail-page .nh-video .dv-dots i:nth-child(2) { background: #FEBC2E; }
+.detail-page .nh-video .dv-dots i:nth-child(3) { background: #28C840; }
+.detail-page .nh-video .dv-screen { overflow: hidden; }
+.detail-page .nh-video video { display: block; width: 100%; height: auto; aspect-ratio: 600 / 1298; background: #f5fbff; }
+.detail-page .nh-video__toggle { margin-left: auto; padding: 4px 8px; border: 0; background: none; color: var(--text-sub-strong); font: 500 .75rem/1rem var(--font-sans); cursor: pointer; }
+.detail-page .nh-video__toggle:focus-visible { outline: 2px solid #171717; outline-offset: 0; }
+.detail-page .nh-cap { margin: 12px 0 0; color: var(--text-sub-strong); font: 400 .8125rem/1.25rem var(--font-sans); text-align: center; }
+
+/* 쿠폰 카드 구성 요소: 카드 위 번호와 아래 설명이 짝이에요 */
+.detail-page .nh-card { margin-top: var(--gap-media, 24px); padding: 32px 24px; border-radius: 12px; background: #e9f2fb; }
+.detail-page .nh-card__view { position: relative; max-width: 440px; margin: 0 auto; }
+.detail-page .nh-card__view img { display: block; width: 100%; height: auto; }
+.detail-page .nh-card__view span { position: absolute; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #0c131b; color: #ffffff; font: 600 .6875rem/1 var(--font-sans); transform: translate(-50%, -50%); }
+.detail-page .nh-parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 16px 0 0; padding: 0; list-style: none; }
+.detail-page .nh-parts li { position: relative; min-width: 0; padding-left: 28px; color: var(--text-sub-strong); font: 400 .8125rem/1.25rem var(--font-sans); }
+.detail-page .nh-parts li::marker { content: ""; }
+.detail-page .nh-parts i { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #0c131b; color: #ffffff; font: 600 .6875rem/1 var(--font-sans); }
+.detail-page .nh-parts strong { display: block; color: #0c131b; font: 600 .875rem/1.25rem var(--font-sans); }
+
+/* 컬러 스와치: 다른 상세와 같은 모양 */
+.detail-page .ds-h { margin: var(--gap-media, 24px) 0 0; color: #0c131b; font: 600 .875rem/1.25rem var(--font-sans); }
+.detail-page .ds-scale { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 44px) / 12); gap: 4px; margin-top: 12px; }
+.detail-page .ds-scale li { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; border-radius: 4px; font: 400 .6875rem/1rem var(--font-sans); text-align: center; }
+.detail-page .ds-scale li:focus-visible { outline-offset: 2px; }
+.detail-page .ds-scale i { align-self: stretch; height: 36px; margin-bottom: 4px; border: 1px solid rgba(0, 0, 0, .08); border-radius: 4px; }
+.detail-page .ds-scale b { color: #0c131b; font-weight: 500; }
+.detail-page .ds-scale code { position: absolute; bottom: calc(100% + 6px); left: 50%; z-index: 2; transform: translateX(-50%); padding: 4px 8px; border-radius: var(--radius-s); background: var(--text); color: #fff; font: 400 .75rem/1.125rem ui-monospace, Consolas, monospace; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 180ms ease; }
+.detail-page .ds-scale li:first-child code { left: 0; transform: none; }
+.detail-page .ds-scale li:last-child code { left: auto; right: 0; transform: none; }
+.detail-page .ds-scale li:hover code, .detail-page .ds-scale li:focus code { opacity: 1; }
+.detail-page .ds-scale { grid-auto-columns: max(56px, calc((100% - 44px) / 12)); }
+
+@media (max-width: 640px) {
+  .detail-page .nh-rows > div, .detail-page .nh-parts { grid-template-columns: minmax(0, 1fr); }
+  .detail-page .nh-refs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .detail-page .nh-trio, .detail-page .nh-duo { grid-template-columns: minmax(0, 296px); justify-content: center; }
+  .detail-page .nh-card { padding: 24px 12px; }
+  .detail-page .ds-scale { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 4px; }
+}

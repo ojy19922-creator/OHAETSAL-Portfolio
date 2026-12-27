@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>오햇살 | 슈가모바일 리뉴얼</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="imgs/favicon.png">
+  <meta name="description" content="알뜰폰 서비스 슈가모바일의 자사몰 리뉴얼 프로젝트">
+  <meta property="og:title" content="슈가모바일 자사몰 리뉴얼 | 오햇살">
+  <meta property="og:description" content="알뜰폰 서비스 슈가모바일의 자사몰 리뉴얼 프로젝트">
+  <link rel="preload" href="fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/detail.css">
+  <link rel="stylesheet" href="css/project-sugar-mobile.css">
+</head>
+<!-- 상세 페이지 공통 구조: 다른 프로젝트는 이 파일을 복사해 내용만 바꿔요 -->
+<body class="detail-page">
+  <a class="skip" href="#main">본문으로 바로가기</a>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="header__logo" href="index.html">O HAET SAL</a>
+      <nav aria-label="주 메뉴">
+        <ul class="header__list">
+          <li><a class="header__link" href="index.html">홈</a></li>
+          <li><a class="header__link" href="projects.html" aria-current="true">프로젝트</a></li>
+          <li><a class="header__link" href="about.html">소개</a></li>
+          <li><a class="header__link" href="resume.pdf" target="_blank" rel="noopener">이력서</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container detail" id="main">
+    <div class="detail__head">
+      <a class="detail__back" href="projects.html">
+        <span class="detail__back-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+        프로젝트
+      </a>
+      <h1 class="detail__title">슈가모바일 자사몰 리뉴얼</h1>
+      <p class="detail__intro">알뜰폰 서비스 슈가모바일의 자사몰을 리뉴얼하고 디자인 시스템을 구축하는 프로젝트입니다.</p>
+      <ul class="detail__tags" aria-label="담당 영역">
+        <li>UX/UI</li>
+        <li>디자인 시스템</li>
+        <li>반응형 웹</li>
+        <li>모바일 앱</li>
+      </ul>
+      <dl class="detail__summary">
+        <div><dt>문제</dt><dd>이름이 비슷한 요금제가 많고, 할인 후 요금을 알아보기 어려웠습니다.</dd></div>
+        <div><dt>한 일</dt><dd>계속 내는 요금을 먼저 비교하게 하고, 디자인 시스템과 화면을 코드로 만들었습니다.</dd></div>
+        <div><dt>현재</dt><dd>2027년 3월까지 진행 중입니다.</dd></div>
+      </dl>
+      <!-- 임시 대표 이미지예요 -->
+      <div class="buttons sugar-demo">
+        <a class="button button--external" href="https://candid-cassata-921314.netlify.app" target="_blank" rel="noopener noreferrer">데모 체험하기</a>
+      </div>
+      <img class="detail__hero" src="imgs/project1.png" alt="슈가모바일 자사몰의 PC와 모바일 화면" width="1536" height="1024">
+    </div>
+
+    <div class="detail__layout">
+      <aside class="detail__side">
+        <dl class="detail__info" aria-label="프로젝트 정보">
+          <div><dt>Role</dt><dd>Product Designer</dd></div>
+          <div><dt>Scope</dt><dd>UX Planning · UX/UI · Design System · Publishing · QA</dd></div>
+          <div><dt>Domain</dt><dd>통신 · 알뜰폰(MVNO)</dd></div>
+          <div><dt>Contribution</dt><dd>UX/UI Design 100%<br>Publishing 100%</dd></div>
+          <div><dt>Tools</dt><dd><ul class="detail__tools">
+            <li class="detail__tool" tabindex="0" data-name="Figma"><img src="imgs/figma.svg" alt="Figma" width="22" height="22"></li>
+            <li class="detail__tool" tabindex="0" data-name="Claude Code"><img src="imgs/claude.svg" alt="Claude Code" width="22" height="22"></li>
+            <li class="detail__tool" tabindex="0" data-name="Codex"><img src="imgs/codex.svg" alt="Codex" width="22" height="22"></li>
+          </ul></dd></div>
+          <div><dt>Timeline</dt><dd>2026.12 — 2027.03<span class="detail__sub">4개월</span></dd></div>
+          <div><dt>Status</dt><dd class="detail__status">In Progress</dd></div>
+        </dl>
+        <nav class="detail__toc" aria-label="챕터 바로가기">
+          <h2 class="detail__side-title">On this page</h2>
+          <ul>
+            <li><a href="#problem">문제 정의</a></li>
+            <li><a href="#research">서비스 및 경쟁사 분석</a></li>
+            <li><a href="#decision">핵심 설계 의사결정</a></li>
+            <li><a href="#screens">주요 화면 디자인</a></li>
+            <li><a href="#responsive">반응형 웹 설계</a></li>
+            <li><a href="#system">디자인 시스템</a></li>
+            <li><a href="#development">디자인과 웹 구현</a></li>
+            <li><a href="#reflection">진행 현황 및 회고</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <div class="detail__body">
+        <section class="chapter" id="problem" aria-labelledby="problem-title">
+          <p class="chapter__label">01 — Problem</p>
+          <h2 class="chapter__title" id="problem-title">요금제는 많았지만, 차이를 알기는 어려웠습니다</h2>
+          <p class="chapter__text">기존 자사몰에는 이름이 비슷한 요금제가 나란히 있었습니다. 처음에는 월 9,900원이지만 8개월째부터 50,050원이 되는 요금제와, 계속 27,900원인 요금제가 거의 같은 이름으로 보였습니다. 할인이 끝난 뒤의 요금은 작은 글씨로만 안내되어 있었습니다.</p>
+          <p class="chapter__text">요금제 상세에서는 꼭 알아야 할 안내가 긴 글과 표 사이에 묻혀 있었고, 신청 화면에서는 안내를 모두 지나야 정보를 입력할 수 있었습니다.</p>
+          <p class="chapter__text">화면 구조와 개발이 먼저 정해진 상태에서 합류했기 때문에, 틀을 새로 만들기보다 그 안에서 정보의 순서와 표현을 바꾸는 데 집중했습니다.</p>
+        </section>
+
+        <section class="chapter" id="research" aria-labelledby="research-title">
+          <p class="chapter__label">02 — Research</p>
+          <h2 class="chapter__title" id="research-title">익숙한 방식은 따르고, 헷갈리는 부분을 찾았습니다</h2>
+          <p class="chapter__text">다른 알뜰폰 서비스의 요금제 목록을 비교했습니다. 데이터 용량과 월 납부 금액을 중심으로 정보를 제공하는 방식을 확인했습니다.</p>
+          <p class="chapter__text">반면 유사한 요금제 명칭과 반복되는 제공 조건은 상품 간 차이를 파악하기 어렵게 했으며, 데이터 소진 후 속도 역시 수치만으로는 실제 사용 환경을 이해하기 어려웠습니다.</p>
+          <p class="chapter__text">이를 바탕으로 요금제 간 차이를 명확하게 보여주고, 데이터 소진 후 속도를 일상적인 사용 환경에 맞춰 설명하는 방향으로 설계했습니다.</p>
+          <figure class="chapter__shot">
+            <img src="imgs/project01/sugar-research-1.jpg" alt="SK 세븐모바일 요금제 목록. 유심 요금제 네 개가 두 열로 놓이고, 카드마다 요금제 이름, 데이터·통화·문자 제공량, 월 요금, 가입 혜택이 표시된다" width="1060" height="427" loading="lazy">
+            <figcaption class="chapter__caption">SK 세븐모바일 요금제 목록 · 2026.12 캡처</figcaption>
+          </figure>
+          <figure class="chapter__shot">
+            <img src="imgs/project01/sugar-research-2.jpg" alt="U+유모바일 요금제 목록. 5G 요금제 두 개가 나란히 놓이고, 데이터 용량과 소진 후 속도, 할인 전후 월 요금이 표시된다" width="1263" height="303" loading="lazy">
+            <figcaption class="chapter__caption">U+유모바일 요금제 목록 · 2026.12 캡처</figcaption>
+          </figure>
+        </section>
+
+        <section class="chapter" id="decision" aria-labelledby="decision-title">
+          <p class="chapter__label">03 — Key Decisions</p>
+          <h2 class="chapter__title" id="decision-title">지금 내는 요금보다, 계속 내는 요금이 보이게 했습니다</h2>
+
+          <h3 class="chapter__sub">1. 공통 조건과 차이점을 나눠 비교하게 했습니다</h3>
+          <p class="chapter__text">목록에서 요금제를 두 개부터 세 개까지 담아 비교할 수 있습니다. 하나만 담았을 때는 “1개 더 담아주세요”라고 알려주고, 두 개가 되면 비교 버튼이 켜집니다.</p>
+          <p class="chapter__text">비교 항목의 첫 줄에는 할인이 끝난 뒤의 요금을 두었습니다. 모두 같은 조건은 표 아래 한 줄로 묶어 다른 점만 보이게 했고, 요금제를 선택하면 같은 창에서 상세 확인이나 가입으로 이어집니다.</p>
+          <figure class="chapter__shot chapter__shot--popup">
+            <img src="imgs/project01/sugar-compare.jpg" alt="요금제 비교 팝업. 두 요금제의 할인 종료 후 요금, 데이터, 혜택을 나란히 보여주고, 같은 조건은 아래에 묶었으며, 하단에 자세히 보기와 가입하기 버튼이 있다" width="915" height="674" loading="lazy">
+            <figcaption class="chapter__caption">요금제 비교 팝업: 차이점 표 → 공통 조건 → 선택한 요금제의 상세 확인·가입</figcaption>
+          </figure>
+
+          <h3 class="chapter__sub">2. 요금제 목록의 정보 위계를 다시 세웠습니다</h3>
+          <p class="chapter__text">긴 요금제 이름 대신 데이터 용량을 크게 보여줍니다. 3Mbps, 5Mbps 같은 숫자만으로는 얼마나 불편한지 알기 어려워, “데이터를 다 써도 고화질 영상까지 볼 수 있어요”처럼 실제로 할 수 있는 일을 함께 적었습니다.</p>
+          <div class="chapter__compare chapter__compare--plan">
+            <figure class="chapter__shot">
+              <figcaption class="chapter__tag">Before</figcaption>
+              <img src="imgs/project01/sugar-plan-before.jpg" data-zoom alt="기존 요금제 목록. 이름이 비슷한 95GB 요금제 두 개가 위아래로 있고, 첫 번째 요금제의 할인 후 요금은 작은 글씨로 적혀 있다" width="1192" height="416" loading="lazy">
+              <p class="chapter__caption">요금제 이름이 먼저 보이고, 데이터·통화·문자가 같은 크기로 한 줄에 나열됩니다.</p>
+            </figure>
+            <figure class="chapter__shot">
+              <figcaption class="chapter__tag">After</figcaption>
+              <img src="imgs/project01/sugar-plan-after.jpg" data-zoom alt="새 요금제 목록 카드 두 개. 30GB와 100GB가 크게 보이고, 오른쪽에 월 요금과 정상가, 아래에 혜택 영역이 있다" width="609" height="585" loading="lazy">
+              <p class="chapter__caption">데이터 용량과 월 요금이 먼저 보이고, 혜택은 카드 아래 영역으로 분리했습니다.</p>
+            </figure>
+          </div>
+          <div class="chapter__table" role="region" aria-label="요금제 목록 개선 비교표" tabindex="0">
+            <table>
+              <thead><tr><th scope="col">개선 영역</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">정보 위계</th><td>긴 요금제 이름 중심</td><td>데이터 용량과 월 요금 중심</td></tr>
+                <tr><th scope="row">가격·할인 조건</th><td>취소선 가격과 작은 조건 문구</td><td>월 요금 아래 정상가, 할인 유형은 태그로 표시</td></tr>
+                <tr><th scope="row">데이터 정보</th><td>용량과 속도 숫자 나열</td><td>소진 후 할 수 있는 일을 문장으로 안내</td></tr>
+                <tr><th scope="row">혜택</th><td>상단 태그에 조건과 섞여 표시</td><td>개수와 항목을 별도 영역에 표시</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="chapter__sub">3. 필터를 만들되, 화면에 고정하지 않았습니다</h3>
+          <p class="chapter__text">데이터, 요금, 소진 후 속도, 통화, 제휴 혜택으로 요금제를 거를 수 있게 했습니다. 필터가 화면보다 길어 스크롤에 고정하면 아래쪽 조건이 잘리기 때문에, 페이지와 함께 움직이도록 했습니다.</p>
+        </section>
+
+        <section class="chapter" id="screens" aria-labelledby="screens-title">
+          <p class="chapter__label">04 — Screens</p>
+          <h2 class="chapter__title" id="screens-title">브랜드의 시각 언어와 탐색 경험을 재정립했습니다</h2>
+          <p class="chapter__text">리뉴얼 초기 개발 시안에서 정의된 레이아웃을 기반으로, 브랜드의 시각적 일관성과 주요 기능의 탐색 경험을 개선했습니다.</p>
+          <h3 class="chapter__sub">메인 아이콘</h3>
+          <p class="chapter__text">기존 자사몰의 평면 아이콘을 볼륨감 있는 3D 아이콘으로 재설계했습니다. 퍼플을 중심으로 기능별 색상을 정리하고, 형태와 크기, 시각적 무게감을 통일해 일관된 브랜드 경험을 제공하도록 설계했습니다.</p>
+          <div class="chapter__compare">
+            <figure class="chapter__shot">
+              <figcaption class="chapter__tag">Before</figcaption>
+              <img src="imgs/project01/sugar-icon-before.jpg" alt="기존 메인의 메뉴 아이콘 네 개. 개통신청, 신청조회, 요금제, 사용량조회가 서로 다른 색의 평면 아이콘으로 표시된다" width="1192" height="118" loading="lazy">
+              <p class="chapter__caption">주황·노랑·빨강 등 여러 색의 평면 아이콘</p>
+            </figure>
+            <figure class="chapter__shot">
+              <figcaption class="chapter__tag">After</figcaption>
+              <img src="imgs/project01/sugar-icon-after.jpg" alt="새 메인의 메뉴 아이콘 여섯 개. 이달의 요금제, 유심 구매, 신청 내역, 사용량 조회, 선불 충전, 고객센터가 입체감 있는 아이콘으로 표시된다" width="966" height="128" loading="lazy">
+              <p class="chapter__caption">퍼플을 중심으로 형태와 입체감을 맞춘 3D 아이콘</p>
+            </figure>
+          </div>
+          <h3 class="chapter__sub">가입 화면</h3>
+          <p class="chapter__text">한 장에 모여 있던 신청 과정을 단계별로 나누는 디자인을 진행하고 있습니다. 요금제를 고르기 전에는 가운데 한 단으로 질문에 집중하게 하고, 고른 뒤에는 오른쪽에 선택한 요금제를 계속 보여주는 구조입니다.</p>
+        </section>
+
+        <section class="chapter" id="responsive" aria-labelledby="responsive-title">
+          <p class="chapter__label">05 — Responsive Design</p>
+          <h2 class="chapter__title" id="responsive-title">화면이 작아져도 같은 순서로 읽히게 했습니다</h2>
+          <p class="chapter__text">PC, 태블릿, 모바일 화면을 함께 설계했습니다. 모바일에서는 요금을 설명 아래로 내리고, 담아둔 요금제는 “요금제 2개”로 접어 목록을 가리지 않게 했습니다.</p>
+          <div class="chapter__table" role="region" aria-label="기기별 반응형 설계표" tabindex="0">
+            <table>
+              <thead><tr><th scope="col">항목</th><th scope="col">Desktop</th><th scope="col">Mobile</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">정보 위계</th><td>설명 오른쪽에 요금</td><td>설명 아래에 요금</td></tr>
+                <tr><th scope="row">비교</th><td>팝업에서 나란히 비교</td><td>담은 요금제를 “요금제 2개”로 접기</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="dv" data-preview>
+            <div class="dv-tabs" role="tablist" aria-label="기기별 화면 미리보기">
+              <button type="button" class="button dv-tab" role="tab" id="dv-tab-desktop" aria-controls="dv-desktop" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></svg>Desktop</button>
+              <button type="button" class="button dv-tab" role="tab" id="dv-tab-tablet" aria-controls="dv-tablet" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM11 18h2"/></svg>Tablet</button>
+              <button type="button" class="button dv-tab" role="tab" id="dv-tab-mobile" aria-controls="dv-mobile" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg>Mobile</button>
+            </div>
+            <!-- 화면 이미지가 준비되면 data-src에 경로, data-alt에 설명만 넣어 주세요 -->
+            <div class="dv-panel dv-panel--desktop" role="tabpanel" id="dv-desktop" aria-labelledby="dv-tab-desktop" tabindex="0" data-src="imgs/project01/desktop.png" data-alt="슈가모바일 홈 데스크톱 화면. 상단 메뉴와 메인 배너, 메뉴 아이콘 여섯 개, 이달의 추천 요금제 카드 일부가 보인다">
+              <div class="dv-bar"><span class="dv-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Desktop · 1440px</span></div>
+              <div class="dv-screen"><div class="media">Desktop 화면 준비 중</div></div>
+            </div>
+            <div class="dv-panel dv-panel--tablet" role="tabpanel" id="dv-tablet" aria-labelledby="dv-tab-tablet" tabindex="0" data-src="imgs/project01/tablet.png" data-alt="슈가모바일 홈 태블릿 화면. 메인 배너 아래에 혜택 카드 두 개가 나란히 있고, 메뉴 아이콘과 추천 요금제 카드 두 개의 일부가 보인다" hidden>
+              <div class="dv-bar"><span class="dv-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Tablet · 768px</span></div>
+              <div class="dv-screen"><div class="media">Tablet 화면 준비 중</div></div>
+            </div>
+            <div class="dv-panel dv-panel--mobile" role="tabpanel" id="dv-mobile" aria-labelledby="dv-tab-mobile" tabindex="0" data-src="imgs/project01/mobile.png" data-alt="슈가모바일 홈 모바일 화면. 메인 배너와 혜택 카드 아래에 메뉴 아이콘이 세 개씩 두 줄로 있고, 이달의 추천 요금제 카드 일부가 보인다" hidden>
+              <div class="dv-bar"><span class="dv-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Mobile · 375px</span></div>
+              <div class="dv-screen"><div class="media">Mobile 화면 준비 중</div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="chapter" id="system" aria-labelledby="system-title">
+          <p class="chapter__label">06 — Design System</p>
+          <h2 class="chapter__title" id="system-title">기준 하나로 디자인과 코드를 잇고 있습니다</h2>
+
+          <h3 class="chapter__sub">Overview</h3>
+          <p class="chapter__text">색, 글자, 간격을 Figma Variables로 정리하고, 같은 이름의 디자인 토큰을 CSS로 연결했습니다. 디자인이 바뀌어도 화면마다 따로 고치지 않도록 하기 위해서입니다.</p>
+          <dl class="ds-stats">
+            <div><dt>Primitive Color</dt><dd>85개</dd></div>
+            <div><dt>Semantic Color</dt><dd>71개</dd></div>
+            <div><dt>Pretendard Weight</dt><dd>5종</dd></div>
+          </dl>
+
+          <h3 class="chapter__sub">Color</h3>
+          <h4 class="ds-h">Neutral</h4>
+          <ul class="ds-scale">
+            <li tabindex="0"><i style="background:#FFFFFF" aria-hidden="true"></i><b>0</b><code>#FFFFFF</code></li>
+            <li tabindex="0"><i style="background:#F7FAFC" aria-hidden="true"></i><b>50</b><code>#F7FAFC</code></li>
+            <li tabindex="0"><i style="background:#F1F3F6" aria-hidden="true"></i><b>100</b><code>#F1F3F6</code></li>
+            <li tabindex="0"><i style="background:#E1E5EB" aria-hidden="true"></i><b>200</b><code>#E1E5EB</code></li>
+            <li tabindex="0"><i style="background:#CCD0D5" aria-hidden="true"></i><b>300</b><code>#CCD0D5</code></li>
+            <li tabindex="0"><i style="background:#A8ADB5" aria-hidden="true"></i><b>400</b><code>#A8ADB5</code></li>
+            <li tabindex="0"><i style="background:#868C93" aria-hidden="true"></i><b>500</b><code>#868C93</code></li>
+            <li tabindex="0"><i style="background:#696F75" aria-hidden="true"></i><b>600</b><code>#696F75</code></li>
+            <li tabindex="0"><i style="background:#4E5359" aria-hidden="true"></i><b>700</b><code>#4E5359</code></li>
+            <li tabindex="0"><i style="background:#34383E" aria-hidden="true"></i><b>800</b><code>#34383E</code></li>
+            <li tabindex="0"><i style="background:#1D2126" aria-hidden="true"></i><b>900</b><code>#1D2126</code></li>
+            <li tabindex="0"><i style="background:#11151A" aria-hidden="true"></i><b>950</b><code>#11151A</code></li>
+          </ul>
+          <h4 class="ds-h">Brand Violet</h4>
+          <ul class="ds-scale">
+            <li tabindex="0"><i style="background:#F9F7FF" aria-hidden="true"></i><b>50</b><code>#F9F7FF</code></li>
+            <li tabindex="0"><i style="background:#F1EEFE" aria-hidden="true"></i><b>100</b><code>#F1EEFE</code></li>
+            <li tabindex="0"><i style="background:#E2DCFE" aria-hidden="true"></i><b>200</b><code>#E2DCFE</code></li>
+            <li tabindex="0"><i style="background:#CAC3FF" aria-hidden="true"></i><b>300</b><code>#CAC3FF</code></li>
+            <li tabindex="0"><i style="background:#A8A0FE" aria-hidden="true"></i><b>400</b><code>#A8A0FE</code></li>
+            <li tabindex="0"><i style="background:#8479FF" aria-hidden="true"></i><b>500</b><code>#8479FF</code></li>
+            <li tabindex="0"><i style="background:#6E4EFE" aria-hidden="true"></i><b>600</b><code>#6E4EFE</code></li>
+            <li tabindex="0"><i style="background:#6941E8" aria-hidden="true"></i><b>650</b><code>#6941E8</code></li>
+            <li tabindex="0"><i style="background:#5835D8" aria-hidden="true"></i><b>700</b><code>#5835D8</code></li>
+            <li tabindex="0"><i style="background:#411FAA" aria-hidden="true"></i><b>800</b><code>#411FAA</code></li>
+            <li tabindex="0"><i style="background:#2C0D7A" aria-hidden="true"></i><b>900</b><code>#2C0D7A</code></li>
+          </ul>
+
+          <h4 class="ds-h">Primitive → Semantic → Component</h4>
+          <div class="chapter__table ds-link" role="region" aria-label="색상 토큰 연결표" tabindex="0">
+            <table>
+              <thead><tr><th scope="col">상태</th><th scope="col">Primitive</th><th scope="col">Semantic</th><th scope="col">Component</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Default</th><td><i style="background:#6941E8" aria-hidden="true"></i>Violet 650</td><td>→ brand-solid</td><td>→ Primary Button 배경</td></tr>
+                <tr><th scope="row">Hover</th><td><i style="background:#5835D8" aria-hidden="true"></i>Violet 700</td><td>→ brand-solid-hover</td><td>→ Primary Button 호버</td></tr>
+                <tr><th scope="row">Pressed</th><td><i style="background:#411FAA" aria-hidden="true"></i>Violet 800</td><td>→ brand-solid-pressed</td><td>→ Primary Button 누름</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ds-demo">
+            <button type="button" class="ds-primary">Primary Button</button>
+            <span>마우스를 올리거나 눌러 상태 색을 확인해 보세요.</span>
+          </div>
+
+          <h3 class="chapter__sub">Components &amp; States</h3>
+          <p class="chapter__text">버튼 하나를 기준으로 크기와 상태, 쓰임을 정리했습니다. 상태를 누르면 자사몰 코드에서 쓰는 토큰과 값을 볼 수 있습니다.</p>
+          <!-- 버튼 Playground: 값은 자사몰의 state.css, semantic.css, primitive.css와 같아요 -->
+          <div class="pg" id="playground" data-playground>
+            <div class="pg__states" role="group" aria-label="버튼 상태">
+              <button type="button" class="pg__chip" data-pg-state="default" aria-pressed="true">Default</button>
+              <button type="button" class="pg__chip" data-pg-state="hover" aria-pressed="false">Hover</button>
+              <button type="button" class="pg__chip" data-pg-state="pressed" aria-pressed="false">Pressed</button>
+              <button type="button" class="pg__chip" data-pg-state="focus" aria-pressed="false">Focus</button>
+              <button type="button" class="pg__chip" data-pg-state="disabled" aria-pressed="false">Disabled</button>
+            </div>
+            <div class="pg__panel">
+              <div class="pg__controls">
+                <div class="pg__switch" role="group" aria-label="버튼 종류">
+                  <button type="button" data-pg-kind="primary" aria-pressed="true">Primary</button>
+                  <button type="button" data-pg-kind="secondary" aria-pressed="false">Secondary</button>
+                </div>
+                <div class="pg__switch" role="group" aria-label="버튼 높이">
+                  <button type="button" data-pg-size="56" aria-pressed="false">56px</button>
+                  <button type="button" data-pg-size="48" aria-pressed="true">48px</button>
+                  <button type="button" data-pg-size="40" aria-pressed="false">40px</button>
+                </div>
+              </div>
+              <div class="pg__stage">
+                <button type="button" class="pg-btn" data-pg-button data-kind="primary" data-size="48" data-state="default">가입하기</button>
+              </div>
+              <div class="pg__info">
+                <p class="pg__now" aria-live="polite" data-pg-now>Primary · Default · 48px</p>
+                <dl class="pg__spec">
+                  <div class="pg__row" data-pg-row="bg"><dt>배경</dt><dd><i class="pg__swatch" style="background:#6941e8" aria-hidden="true"></i><code data-pg-token>--color-bg-brand-solid</code><span data-pg-value>violet-650 · #6941E8</span></dd></div>
+                  <div class="pg__row" data-pg-row="text"><dt>글자</dt><dd><i class="pg__swatch" style="background:#ffffff" aria-hidden="true"></i><code data-pg-token>--color-text-on-solid</code><span data-pg-value>neutral-0 · #FFFFFF</span></dd></div>
+                  <div class="pg__row" data-pg-row="border"><dt>테두리</dt><dd><i class="pg__swatch" style="background:#6941e8" aria-hidden="true"></i><code data-pg-token>--color-bg-brand-solid</code><span data-pg-value>violet-650 · #6941E8</span></dd></div>
+                  <div class="pg__row" data-pg-row="ring"><dt>포커스 링</dt><dd><span data-pg-value>없음</span></dd></div>
+                  <div class="pg__row"><dt>크기</dt><dd><span data-pg-box>높이 48px · 안쪽 여백 12px 24px · 모서리 12px</span></dd></div>
+                  <div class="pg__row"><dt>쓰임</dt><dd><span data-pg-use>태블릿과 데스크톱의 모달, 안내 화면에서 가장 중요한 행동</span></dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+
+          <details class="ds-more">
+          <summary>전체 토큰 보기</summary>
+
+          <h3 class="chapter__sub">Typography</h3>
+          <p class="chapter__text"><strong>Font Family</strong> — Pretendard</p>
+          <ul class="ds-weights">
+            <li style="font-weight:300"><span aria-hidden="true">가Ag</span>300 Light</li>
+            <li style="font-weight:400"><span aria-hidden="true">가Ag</span>400 Regular</li>
+            <li style="font-weight:500"><span aria-hidden="true">가Ag</span>500 Medium</li>
+            <li style="font-weight:600"><span aria-hidden="true">가Ag</span>600 SemiBold</li>
+            <li style="font-weight:700"><span aria-hidden="true">가Ag</span>700 Bold</li>
+          </ul>
+
+          <h3 class="chapter__sub">Token Architecture</h3>
+          <ol class="ds-flow ds-flow--3">
+            <li><strong>Primitive</strong><span>원시 값</span></li>
+            <li><strong>Semantic</strong><span>쓰임에 따른 이름</span></li>
+            <li><strong>UI</strong><span>화면과 컴포넌트에 적용</span></li>
+          </ol>
+
+          <h3 class="chapter__sub">Spacing &amp; Responsive</h3>
+          <h4 class="ds-h">Spacing Primitive</h4>
+          <ul class="ds-space">
+            <li><i style="height:0px" aria-hidden="true"></i><code>0px</code></li>
+            <li><i style="height:2px" aria-hidden="true"></i><code>2px</code></li>
+            <li><i style="height:4px" aria-hidden="true"></i><code>4px</code></li>
+            <li><i style="height:8px" aria-hidden="true"></i><code>8px</code></li>
+            <li><i style="height:12px" aria-hidden="true"></i><code>12px</code></li>
+            <li><i style="height:16px" aria-hidden="true"></i><code>16px</code></li>
+            <li><i style="height:20px" aria-hidden="true"></i><code>20px</code></li>
+            <li><i style="height:24px" aria-hidden="true"></i><code>24px</code></li>
+            <li><i style="height:32px" aria-hidden="true"></i><code>32px</code></li>
+            <li><i style="height:40px" aria-hidden="true"></i><code>40px</code></li>
+            <li><i style="height:48px" aria-hidden="true"></i><code>48px</code></li>
+            <li><i style="height:56px" aria-hidden="true"></i><code>56px</code></li>
+            <li><i style="height:64px" aria-hidden="true"></i><code>64px</code></li>
+            <li><i style="height:80px" aria-hidden="true"></i><code>80px</code></li>
+            <li><i style="height:96px" aria-hidden="true"></i><code>96px</code></li>
+            <li><i style="height:120px" aria-hidden="true"></i><code>120px</code></li>
+          </ul>
+
+          <h4 class="ds-h">적용 예시</h4>
+          <ul class="ds-uses">
+            <li><div class="ds-use ds-use--padding" aria-hidden="true"><i></i></div><strong>Padding 24px</strong><span>Tablet·Desktop 카드 안쪽 여백</span></li>
+            <li><div class="ds-use ds-use--gap" aria-hidden="true"><i></i><i></i></div><strong>Gap 24px</strong><span>제목과 본문 사이</span></li>
+            <li><div class="ds-use ds-use--margin" aria-hidden="true"><i></i><i></i></div><strong>Margin 32px</strong><span>Mobile 콘텐츠 블록 사이</span></li>
+          </ul>
+
+          <h4 class="ds-h">Layout Spacing</h4>
+          <div class="chapter__table" role="region" aria-label="기기별 레이아웃 간격표" tabindex="0">
+            <table>
+              <thead><tr><th scope="col">항목</th><th scope="col">Mobile</th><th scope="col">Tablet</th><th scope="col">Desktop</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Section Gap</th><td>48px</td><td>64px</td><td>80px</td></tr>
+                <tr><th scope="row">Large Section</th><td>64px</td><td>80px</td><td>120px</td></tr>
+                <tr><th scope="row">Content Block</th><td>32px</td><td>40px</td><td>48px</td></tr>
+                <tr><th scope="row">Title to Content</th><td>24px</td><td>24px</td><td>24px</td></tr>
+                <tr><th scope="row">Card Padding</th><td>20px</td><td>24px</td><td>24px</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 class="ds-h">Layout Grid</h4>
+          <figure class="ds-grid ds-grid--mobile">
+            <div class="ds-grid__box"><div class="ds-grid__cols" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+            <figcaption class="chapter__caption">Mobile · 375px · 4 columns · margin 20px · gutter 16px</figcaption>
+          </figure>
+          <figure class="ds-grid ds-grid--tablet">
+            <div class="ds-grid__box"><div class="ds-grid__cols" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <figcaption class="chapter__caption">Tablet · 768px · 8 columns · margin 40px · gutter 20px</figcaption>
+          </figure>
+          <figure class="ds-grid ds-grid--desktop">
+            <div class="ds-grid__box"><div class="ds-grid__cols" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <figcaption class="chapter__caption">Desktop · 1440px · content 1080px · 12 columns · margin 180px · gutter 24px</figcaption>
+          </figure>
+
+          </details>
+          <div class="buttons">
+            <a class="button button--external" href="https://www.figma.com/design/xMxsKK2yiFytlcRjpJ2l6Q/Sugar_Mobile_Design_System_v0.1_20261127?node-id=8-7" target="_blank" rel="noopener noreferrer">Figma Design System</a>
+          </div>
+        </section>
+
+        <section class="chapter" id="development" aria-labelledby="development-title">
+          <p class="chapter__label">07 — Design to Code</p>
+          <h2 class="chapter__title" id="development-title">Figma의 값이 화면까지 이어지는 흐름</h2>
+          <p class="chapter__text">디자인에서 정한 값을 CSS 토큰으로 옮기고, 토큰으로 만든 컴포넌트를 반응형 화면에 적용하는 구조를 만들고 있습니다.</p>
+          <ol class="ds-flow ds-flow--4">
+            <li><strong>Figma Variables</strong><span>디자인 값 정의</span></li>
+            <li><strong>CSS Tokens</strong><span>코드의 변수로 연결</span></li>
+            <li><strong>UI Components</strong><span>토큰으로 구성</span></li>
+            <li><strong>Responsive Web</strong><span>화면 크기별 적용</span></li>
+          </ol>
+          <h3 class="chapter__sub">토큰 파일</h3>
+          <ul class="ds-files">
+            <li><code>primitive.css</code><span>색 등 원시 값</span></li>
+            <li><code>semantic.css</code><span>쓰임에 따른 이름</span></li>
+            <li><code>typography.css</code><span>글꼴과 글자 스타일</span></li>
+            <li><code>responsive.css</code><span>화면 크기별 값</span></li>
+          </ul>
+          <div class="buttons">
+            <a class="button button--external" href="https://github.com/Hapbelle/sugarmobile-web-renewal" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+            <a class="button button--external" href="https://candid-cassata-921314.netlify.app" target="_blank" rel="noopener noreferrer">데모 체험하기</a>
+          </div>
+        </section>
+
+        <section class="chapter" id="reflection" aria-labelledby="reflection-title">
+          <p class="chapter__label">08 — Reflection</p>
+          <h2 class="chapter__title" id="reflection-title">출시 후에 확인하고 싶은 것이 있습니다</h2>
+          <p class="chapter__text">프로젝트는 2026.12부터 2027.03까지의 일정으로 진행 중입니다. 가입 화면 디자인을 이어가고 있습니다.</p>
+          <p class="chapter__text">흔한 기능이라도 무엇을 먼저 보여주느냐에 따라 역할이 달라진다는 것을 배웠습니다. 아직 출시 전이라 결과를 말할 수는 없지만, 출시 후에 확인하고 싶은 가설을 정리했습니다.</p>
+          <ul class="chapter__list">
+            <li>할인이 끝난 뒤의 요금을 먼저 보여주면, 비교한 뒤 가입으로 이어지는 비율이 높아질 것이다.</li>
+            <li>속도를 할 수 있는 일로 설명하면, 속도에 대한 문의가 줄어들 것이다.</li>
+            <li>조건으로 거를 수 있으면, 요금제를 고르는 데 걸리는 시간이 짧아질 것이다.</li>
+          </ul>
+        </section>
+        <div class="buttons">
+          <a class="button" href="projects.html">프로젝트 목록 보기</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 공통 Footer: 모든 페이지에서 같은 구조를 써요 -->
+  <footer class="container footer">
+    <div class="footer__inner">
+      <p class="footer__copy">© 2026 O Haet sal. All rights reserved.</p>
+      <div class="footer__contact">
+        <p class="footer__heading">Contact</p>
+        <ul class="footer__links">
+          <li><a class="footer__link" href="mailto:ojhope14@naver.com">ojhope14@naver.com</a></li>
+          <!-- LinkedIn 프로필 주소가 생기면 href="주소" target="_blank" rel="noopener" 를 넣어 주세요 -->
+          <li><a class="footer__link">LinkedIn <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script>
+    /* 읽고 있는 챕터를 목차에 표시해요 */
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('.detail__toc a'));
+      var chapters = links.map(function (link) { return document.getElementById(link.getAttribute('href').slice(1)); });
+      var waiting = false;
+      function draw() {
+        waiting = false;
+        var now = 0;
+        chapters.forEach(function (chapter, i) { if (chapter.getBoundingClientRect().top <= 160) now = i; });
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) now = chapters.length - 1;
+        links.forEach(function (link, i) {
+          if (i === now) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        });
+      }
+      function ask() { if (!waiting) { waiting = true; requestAnimationFrame(draw); } }
+      window.addEventListener('scroll', ask, { passive: true });
+      window.addEventListener('resize', ask);
+      draw();
+    })();
+    /* 기기별 미리보기 탭: 방향키로도 바꿀 수 있어요 */
+    (function () {
+      var root = document.querySelector('[data-preview]');
+      if (!root) return;
+      var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+      var panels = tabs.map(function (tab) { return document.getElementById(tab.getAttribute('aria-controls')); });
+      panels.forEach(function (panel) {
+        if (!panel.getAttribute('data-src')) return;
+        var img = document.createElement('img');
+        img.src = panel.getAttribute('data-src');
+        img.alt = panel.getAttribute('data-alt');
+        var crop = document.createElement('div');
+        crop.className = 'dv-crop';
+        crop.appendChild(img);
+        var screen = panel.querySelector('.dv-screen');
+        screen.tabIndex = 0;
+        screen.setAttribute('role', 'region');
+        screen.setAttribute('aria-label', '화면 전체 스크롤 영역');
+        screen.replaceChildren(crop);
+      });
+      function select(index) {
+        tabs.forEach(function (tab, i) {
+          tab.setAttribute('aria-selected', String(i === index));
+          tab.tabIndex = i === index ? 0 : -1;
+          panels[i].hidden = i !== index;
+        });
+        /* 탭을 바꾸면 화면 안의 스크롤은 맨 위에서 시작해요 */
+        panels[index].querySelector('.dv-screen').scrollTop = 0;
+      }
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function () { select(i); });
+        tab.addEventListener('keydown', function (event) {
+          var next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[event.key];
+          if (next === undefined) return;
+          event.preventDefault();
+          next = (next + tabs.length) % tabs.length;
+          select(next);
+          tabs[next].focus();
+        });
+      });
+    })();
+    /* 버튼 Playground: 상태·종류·높이를 고르면 버튼과 토큰 값이 함께 바뀌어요 */
+    (function () {
+      var root = document.querySelector('[data-playground]');
+      if (!root) return;
+      /* 자사몰 토큰: [Semantic 이름, Primitive 이름, 값] */
+      var T = {
+        solid: ['--color-bg-brand-solid', 'violet-650', '#6941e8'],
+        solidHover: ['--color-bg-brand-solid-hover', 'violet-700', '#5835d8'],
+        solidPressed: ['--color-bg-brand-solid-pressed', 'violet-800', '#411faa'],
+        onSolid: ['--color-text-on-solid', 'neutral-0', '#ffffff'],
+        surface: ['--color-bg-default', 'neutral-0', '#ffffff'],
+        subtle: ['--color-bg-subtle', 'neutral-50', '#f7fafc'],
+        muted: ['--color-bg-muted', 'neutral-100', '#f1f3f6'],
+        text: ['--color-text-primary', 'neutral-900', '#1d2126'],
+        line: ['--color-border-default', 'neutral-200', '#e1e5eb'],
+        offBg: ['--color-bg-disabled', 'neutral-100', '#f1f3f6'],
+        offText: ['--color-text-disabled', 'neutral-400', '#a8adb5'],
+        offLine: ['--color-border-disabled', 'neutral-200', '#e1e5eb'],
+        ring: ['--color-border-focus', 'violet-650', '#6941e8']
+      };
+      /* 상태마다 배경, 글자, 테두리 순서예요 */
+      var off = [T.offBg, T.offText, T.offLine];
+      var colors = {
+        primary: { default: [T.solid, T.onSolid, T.solid], hover: [T.solidHover, T.onSolid, T.solidHover], pressed: [T.solidPressed, T.onSolid, T.solidPressed], disabled: off },
+        secondary: { default: [T.surface, T.text, T.line], hover: [T.subtle, T.text, T.line], pressed: [T.muted, T.text, T.line], disabled: off }
+      };
+      var sizes = {
+        56: ['16px 24px', '모바일의 모달, 안내 화면에서 '],
+        48: ['12px 24px', '태블릿과 데스크톱의 모달, 안내 화면에서 '],
+        40: ['8px 16px', '콘텐츠 위의 한 줄 안내 배너에서 ']
+      };
+      var uses = { primary: '가장 중요한 행동', secondary: '취소하거나 돌아가는 보조 행동' };
+      var words = { primary: '가입하기', secondary: '취소' };
+      var now = { state: 'default', kind: 'primary', size: '48' };
+      var button = root.querySelector('[data-pg-button]');
+
+      function name(word) { return word.charAt(0).toUpperCase() + word.slice(1); }
+      function fill(key, token, extra) {
+        var dd = root.querySelector('[data-pg-row="' + key + '"] dd');
+        if (!token) { dd.innerHTML = '<span data-pg-value>없음</span>'; return; }
+        dd.innerHTML = '<i class="pg__swatch" style="background:' + token[2] + '" aria-hidden="true"></i><code>' + token[0] + '</code><span>' + token[1] + ' · ' + token[2].toUpperCase() + (extra || '') + '</span>';
+      }
+      function draw() {
+        var set = colors[now.kind][now.state === 'focus' ? 'default' : now.state];
+        button.dataset.state = now.state;
+        button.dataset.kind = now.kind;
+        button.dataset.size = now.size;
+        button.disabled = now.state === 'disabled';
+        button.textContent = words[now.kind];
+        fill('bg', set[0]);
+        fill('text', set[1]);
+        fill('border', set[2]);
+        fill('ring', now.state === 'focus' ? T.ring : null, ' · 2px, 간격 2px');
+        root.querySelector('[data-pg-now]').textContent = name(now.kind) + ' · ' + name(now.state) + ' · ' + now.size + 'px';
+        root.querySelector('[data-pg-box]').textContent = '높이 ' + now.size + 'px · 안쪽 여백 ' + sizes[now.size][0] + ' · 모서리 12px';
+        root.querySelector('[data-pg-use]').textContent = sizes[now.size][1] + uses[now.kind];
+      }
+      ['state', 'kind', 'size'].forEach(function (key) {
+        var options = Array.prototype.slice.call(root.querySelectorAll('[data-pg-' + key + ']'));
+        options.forEach(function (option) {
+          option.addEventListener('click', function () {
+            now[key] = option.getAttribute('data-pg-' + key);
+            options.forEach(function (other) { other.setAttribute('aria-pressed', String(other === option)); });
+            draw();
+          });
+        });
+      });
+      draw();
+    })();
+    /* 이미지 확대(Lightbox): data-zoom을 붙인 이미지에만 켜져요 */
+    (function () {
+      var images = document.querySelectorAll('img[data-zoom]');
+      if (!images.length || !window.HTMLDialogElement) return;
+      var dialog = document.createElement('dialog');
+      dialog.className = 'lightbox';
+      dialog.setAttribute('aria-label', '이미지 확대 보기');
+      dialog.innerHTML = '<button type="button" class="lightbox__close" aria-label="닫기" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img alt="">';
+      document.body.appendChild(dialog);
+      var full = dialog.querySelector('img');
+
+      Array.prototype.forEach.call(images, function (image) {
+        var trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'zoom';
+        image.replaceWith(trigger);
+        trigger.appendChild(image);
+        trigger.insertAdjacentHTML('beforeend', '<span class="zoom__cover"><span class="zoom__hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M20 20l-4-4M8 11h6M11 8v6"/></svg>Click to zoom</span></span>');
+        trigger.addEventListener('click', function () {
+          full.src = image.currentSrc || image.src;
+          full.alt = image.alt;
+          document.documentElement.classList.add('is-zoom-open');
+          dialog.showModal();
+        });
+      });
+
+      /* ESC는 dialog가 처리하고, 어두운 배경이나 닫기 버튼을 눌러도 닫혀요 */
+      dialog.addEventListener('click', function (event) { if (event.target !== full) dialog.close(); });
+      dialog.addEventListener('close', function () { document.documentElement.classList.remove('is-zoom-open'); });
+    })();
+  </script>
+  <script src="js/scroll-top.js"></script>
+  <script src="js/project-nav.js"></script>
+</body>
+</html>

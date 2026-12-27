@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>오햇살 | 게임 적립 오퍼월, 멀티미션</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="imgs/favicon.png">
+  <meta name="description" content="게임 미션과 보상 구조, 피버타임 상태 변화를 설계하고 구현한 오퍼월 프로젝트">
+  <meta property="og:title" content="게임 적립 오퍼월, 멀티미션 | 오햇살">
+  <meta property="og:description" content="게임 미션과 보상 구조, 피버타임 상태 변화를 설계하고 구현한 오퍼월 프로젝트">
+  <link rel="preload" href="fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/detail.css">
+  <link rel="stylesheet" href="css/project-offerwall.css">
+</head>
+<body class="detail-page">
+  <a class="skip" href="#main">본문으로 바로가기</a>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="header__logo" href="index.html">O HAET SAL</a>
+      <nav aria-label="주 메뉴">
+        <ul class="header__list">
+          <li><a class="header__link" href="index.html">홈</a></li>
+          <li><a class="header__link" href="projects.html" aria-current="true">프로젝트</a></li>
+          <li><a class="header__link" href="about.html">소개</a></li>
+          <li><a class="header__link" href="resume.pdf" target="_blank" rel="noopener">이력서</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container detail" id="main">
+    <div class="detail__head">
+      <a class="detail__back" href="projects.html">
+        <span class="detail__back-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+        프로젝트
+      </a>
+      <h1 class="detail__title">게임 적립 오퍼월, 멀티미션</h1>
+      <p class="detail__intro">복잡한 게임 미션과 보상 구조를 직관적으로 이해할 수 있도록 정보 구조를 설계하고, 피버타임의 상태 변화에 따른 UI와 인터랙션을 구현했습니다.</p>
+      <ul class="detail__tags" aria-label="담당 영역">
+        <li>UX/UI Design</li>
+        <li>Design System</li>
+        <li>Publishing</li>
+        <li>Interaction</li>
+        <li>QA</li>
+      </ul>
+      <dl class="detail__summary">
+        <div><dt>문제</dt><dd>리워드 서비스는 미션을 목록으로 보여주는 형태가 많아, 게임 적립만의 재미와 보상 효과를 강조하기 어려웠습니다.</dd></div>
+        <div><dt>한 일</dt><dd>미션 탐색 구조를 새로 설계하고, 게임처럼 게이지를 채워 보상을 여는 피버타임을 디자인하고 퍼블리싱했습니다.</dd></div>
+        <div><dt>결과</dt><dd>피버타임의 6가지 상태를 하나의 카드 구조로 정리했고, QA를 거쳐 실제 서비스로 출시했습니다.</dd></div>
+      </dl>
+      <div class="buttons ow-demo">
+        <a class="button button--external" href="https://ojy19922-creator.github.io/game/" target="_blank" rel="noopener noreferrer">데모 체험하기</a>
+      </div>
+      <img class="detail__hero ow-hero" src="imgs/project03/offerwall-mockup.png" alt="게임 적립 오퍼월의 피버타임, 미션 리스트, 게임 상세 화면 목업" width="1536" height="1024">
+    </div>
+
+    <div class="detail__layout">
+      <aside class="detail__side">
+        <dl class="detail__info" aria-label="프로젝트 정보">
+          <div><dt>Role</dt><dd>Product Designer</dd></div>
+          <div><dt>Scope</dt><dd>UX/UI · Design System · Publishing · QA</dd></div>
+          <div><dt>Domain</dt><dd>게임 리워드 · 오퍼월</dd></div>
+          <div><dt>Contribution</dt><dd>UX/UI Design 100%<br>Publishing 100%<br>기획 협업</dd></div>
+          <div><dt>Tools</dt><dd><ul class="detail__tools">
+            <li class="detail__tool" tabindex="0" data-name="Figma"><img src="imgs/figma.svg" alt="Figma" width="22" height="22"></li>
+            <li class="detail__tool" tabindex="0" data-name="HTML/CSS/JS"><svg viewBox="1.4 3.4 21.2 17.2" width="22" height="18" role="img" aria-label="HTML, CSS, JavaScript"><path d="M8 6.5L2.5 12 8 17.5M16 6.5l5.5 5.5-5.5 5.5M13.8 4.5l-3.6 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+          </ul></dd></div>
+          <div><dt>Timeline</dt><dd>디자인 1주<br>퍼블리싱 3~4일<br>QA 3일</dd></div>
+          <div><dt>Status</dt><dd class="detail__status">Completed</dd></div>
+        </dl>
+        <nav class="detail__toc" aria-label="챕터 바로가기">
+          <h2 class="detail__side-title">On this page</h2>
+          <ul>
+            <li><a href="#background">프로젝트 배경</a></li>
+            <li><a href="#strategy">시장 분석 및 전략</a></li>
+            <li><a href="#structure">UX 구조 설계</a></li>
+            <li><a href="#fever">피버타임 인터랙션</a></li>
+            <li><a href="#states">상세 및 예외 상태</a></li>
+            <li><a href="#system">디자인 시스템</a></li>
+            <li><a href="#reflection">구현 결과</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <div class="detail__body">
+        <section class="chapter" id="background" aria-labelledby="background-title">
+          <p class="chapter__label">01 — Background</p>
+          <h2 class="chapter__title" id="background-title">복잡한 미션 구조를 이해하기 쉬운 보상 경험으로</h2>
+          <p class="chapter__text">게임 미션을 수행하고 리워드를 획득하는 오퍼월 서비스입니다. 단순히 적립 가능한 미션을 나열하는 것을 넘어, 사용자가 참여 조건과 진행 상황, 보상 혜택을 쉽게 이해할 수 있는 경험을 설계하고자 했습니다.</p>
+
+          <h3 class="chapter__sub">핵심 과제</h3>
+          <ul class="chapter__list">
+            <li>기존 오퍼월 서비스와 차별화된 보상 경험 설계</li>
+            <li>미션 수행과 보상 간의 연결성 강화</li>
+            <li>플레이 시간과 노력에 따른 보상 가치의 명확한 전달</li>
+          </ul>
+        </section>
+
+        <section class="chapter" id="strategy" aria-labelledby="strategy-title">
+          <p class="chapter__label">02 — Strategy</p>
+          <h2 class="chapter__title" id="strategy-title">불확실한 보상 대신, 보상이 다가오는 과정을 시각화</h2>
+          <p class="chapter__text">오퍼월과 게임 리워드 서비스를 살펴보니 미션과 적립 금액을 목록으로 나열하는 형태가 많았습니다. 게임 적립의 효과를 더 강조하기 위해, 게임을 하듯 게이지를 채우고 보상을 여는 인터랙션을 더했습니다.</p>
+          <dl class="ow-rows">
+            <div><dt>전략 01</dt><dd><strong>보상 진행 과정 시각화</strong>게이지 누적, 쉬머링, 활성화 애니메이션을 통해 보상에 가까워지는 과정을 표현했습니다.</dd></div>
+            <div><dt>전략 02</dt><dd><strong>참여 중 미션의 접근성 강화</strong>참여 중 탭과 상태 정보를 제공해 진행 중인 미션으로 빠르게 돌아갈 수 있도록 설계했습니다.</dd></div>
+            <div><dt>전략 03</dt><dd><strong>디자인과 구현의 일관성 확보</strong>피버타임 전용 컴포넌트와 애니메이션을 직접 구현해 디자인 의도와 실제 화면 간의 차이를 최소화했습니다.</dd></div>
+          </dl>
+          <div class="media chapter__media ow-refs">
+            <img src="imgs/project03/reference1.png" alt="서비스 벤치마킹 1: 미션 목록과 적립 금액" width="364" height="1192" loading="lazy" data-zoom>
+            <img src="imgs/project03/reference2.png" alt="서비스 벤치마킹 2: 미션 상세와 참여 방법" width="364" height="1580" loading="lazy" data-zoom>
+            <img src="imgs/project03/reference3.png" alt="서비스 벤치마킹 3: 게임 목록과 최대 보상" width="364" height="752" loading="lazy" data-zoom>
+            <img src="imgs/project03/reference4.png" alt="서비스 벤치마킹 4: 게임별 보너스 보상과 작업" width="364" height="748" loading="lazy" data-zoom>
+          </div>
+        </section>
+
+        <section class="chapter" id="structure" aria-labelledby="structure-title">
+          <p class="chapter__label">03 — UX Structure</p>
+          <h2 class="chapter__title" id="structure-title">혜택 확인부터 미션 탐색까지, 다음 행동을 명확하게</h2>
+
+          <div class="ow-trio">
+            <figure class="ow-fig">
+              <div class="media chapter__media ow-tile">
+                <img src="imgs/project03/offerwall-home.png" alt="홈 화면. 적립 가능 금액, 피버타임 카드, 미션 목록과 플로팅 버튼" width="600" height="1274" loading="lazy">
+              </div>
+              <figcaption><strong>01. 혜택과 피버타임</strong>적립 가능 금액을 맨 위에 두고, 보상 조건과 남은 시간, 게이지, CTA를 한 영역에 모았습니다.</figcaption>
+            </figure>
+            <figure class="ow-fig">
+              <div class="media chapter__media ow-tile">
+                <img src="imgs/project03/offerwall-list.png" alt="미션 리스트 화면. 네 개의 탭과 게임별 최대 적립 금액" width="600" height="1274" loading="lazy">
+              </div>
+              <figcaption><strong>02. 미션 탐색</strong>전체, 레벨 달성, 멀티미션, 참여 중 탭으로 미션을 분류했습니다.</figcaption>
+            </figure>
+            <figure class="ow-fig">
+              <div class="media chapter__media ow-tile">
+                <img src="imgs/project03/offerwall-search.png" alt="검색 화면. 검색창과 최근 검색어 목록" width="600" height="1274" loading="lazy">
+              </div>
+              <figcaption><strong>03. 검색과 재탐색</strong>최근 검색어를 남겨 찾던 게임으로 바로 돌아갈 수 있습니다.</figcaption>
+            </figure>
+          </div>
+
+          <h3 class="chapter__sub">추가 설계</h3>
+          <ul class="chapter__list">
+            <li>참여 중인 게임으로 빠르게 이동하는 플로팅 UI</li>
+            <li>D-3 배지와 참여 상태 아이콘</li>
+            <li>미션별 최대 적립 가능 금액 표시</li>
+          </ul>
+        </section>
+
+        <section class="chapter" id="fever" aria-labelledby="fever-title">
+          <p class="chapter__label">04 — Fever Time</p>
+          <h2 class="chapter__title" id="fever-title">보상 상태에 따라 UI와 다음 행동이 달라지는 인터랙션</h2>
+          <p class="chapter__text">피버타임은 광고를 보고 게이지를 채우면 정해진 시간 동안 10%를 추가로 적립해 주는 기능입니다. 보상 활성화부터 종료까지 상태에 따라 게이지, 색상, 안내 문구, CTA를 변경하도록 설계했습니다.</p>
+
+          <div class="dv ow-device ow-video">
+            <div class="dv-panel dv-panel--mobile">
+              <div class="dv-bar"><span class="dv-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Mobile</span><button type="button" class="ow-video__toggle" hidden>일시정지</button></div>
+              <div class="dv-screen">
+                <video src="imgs/project03/fever-time.mp4" poster="imgs/project03/fever-time.jpg" width="600" height="1010" muted loop playsinline preload="metadata" aria-label="광고를 볼 때마다 게이지가 차고, 100%가 되면 폭죽과 함께 피버타임이 켜지는 화면 녹화"></video>
+              </div>
+            </div>
+          </div>
+          <p class="ow-cap">직접 퍼블리싱한 화면 녹화. 게이지 누적 → 100% 도달 → 피버타임 활성화</p>
+
+          <h3 class="chapter__sub">상태별 구성</h3>
+          <div class="ow-trio ow-states">
+            <figure class="ow-fig">
+              <div class="media chapter__media ow-tile">
+                <img src="imgs/project03/fever-start.png" alt="피버타임 시작 상태 화면" width="600" height="500" loading="lazy">
+              </div>
+              <figcaption><strong>시작</strong>0% 게이지와 참여 CTA</figcaption>
+            </figure>
+            <figure class="ow-fig">
+              <div class="media chapter__media ow-tile">
+                <img src="imgs/project03/fever-fill.png" alt="피버타임 누적 중 상태 화면" width="600" height="500" loading="lazy">
+              </div>
+              <figcaption><strong>누적 중</strong>게이지 진행률과 쉬머링 효과</figcaption>
+            </figure>
+            <figure class="ow-fig">
+              <div class="media chapter__media ow-tile">
+                <img src="imgs/project03/fever-on.png" alt="피버타임 활성화 상태 화면" width="600" height="500" loading="lazy">
+              </div>
+              <figcaption><strong>활성화</strong>현재 보너스와 남은 시간</figcaption>
+            </figure>
+            <figure class="ow-fig">
+              <div class="media chapter__media ow-tile">
+                <img src="imgs/project03/fever-warn.png" alt="피버타임 종료 임박 상태 화면" width="600" height="500" loading="lazy">
+              </div>
+              <figcaption><strong>종료 임박</strong>30분 이하에서 레드로 전환</figcaption>
+            </figure>
+            <figure class="ow-fig">
+              <div class="media chapter__media ow-tile">
+                <img src="imgs/project03/fever-end.png" alt="피버타임 종료 상태 화면" width="600" height="500" loading="lazy">
+              </div>
+              <figcaption><strong>종료</strong>적립된 보너스 수령 CTA</figcaption>
+            </figure>
+            <figure class="ow-fig">
+              <div class="media chapter__media ow-tile">
+                <img src="imgs/project03/fever-wait.png" alt="피버타임 준비 중 상태 화면" width="600" height="500" loading="lazy">
+              </div>
+              <figcaption><strong>준비 중</strong>다음 참여까지 남은 시간</figcaption>
+            </figure>
+          </div>
+
+          <h3 class="chapter__sub">UX Decision 01. 왜 상태에 따라 CTA를 변경했는가?</h3>
+          <p class="chapter__text">같은 자리의 문구만 읽어도 지금 할 일을 알 수 있도록 했습니다. 게이지를 채울 때는 “광고 보고 FEVER 게이지 채우기”, 종료 후에는 “광고 보고 5,848원 받기”, 준비 중에는 “다음 광고 참여까지 01:15:35”로 바뀝니다.</p>
+          <h3 class="chapter__sub">UX Decision 02. 왜 30분을 기준으로 색상을 변경했는가?</h3>
+          <p class="chapter__text">남은 시간이 줄어들수록 혜택을 놓치고 싶지 않은 마음이 커진다고 보고, 30분 이하부터 보라색을 레드로 전환했습니다. 색상만으로 판단하지 않도록 남은 시간을 문구로 함께 보여줍니다.</p>
+        </section>
+
+        <section class="chapter" id="states" aria-labelledby="states-title">
+          <p class="chapter__label">05 — Detail &amp; Edge Cases</p>
+          <h2 class="chapter__title" id="states-title">참여 조건부터 예외 상황까지 명확하게 안내</h2>
+          <p class="chapter__text">미션 상세 화면에서 참여 조건, 진행도, 단계별 보상 금액을 확인할 수 있도록 정보의 우선순위를 정리했습니다.</p>
+          <div class="ow-trio">
+            <figure class="ow-fig">
+              <div class="media chapter__media ow-tile">
+                <img src="imgs/project03/offerwall-detail.png" alt="게임 상세 화면. 진행도, 참여 버튼, 참여 조건, 단계별 보상 금액" width="600" height="1788" loading="lazy">
+              </div>
+              <figcaption><strong>단계별 미션 상세</strong>진행도와 참여 버튼을 먼저, 단계별 보상 금액을 아래에 배치했습니다.</figcaption>
+            </figure>
+            <figure class="ow-fig">
+              <div class="media chapter__media ow-tile">
+                <img src="imgs/project03/offerwall-blocked.png" alt="참여 불가 상태의 미션 상세 화면과 진행도 상태 네 가지" width="600" height="1788" loading="lazy">
+              </div>
+              <figcaption><strong>참여 불가와 마감 임박</strong>참여할 수 없는 상태와 남은 기한을 색과 문구로 구분했습니다.</figcaption>
+            </figure>
+            <figure class="ow-fig">
+              <div class="media chapter__media ow-tile">
+                <img src="imgs/project03/offerwall-error.png" alt="게임 상세 화면 위에 표시된 페이지를 찾을 수 없습니다 팝업" width="600" height="1788" loading="lazy">
+              </div>
+              <figcaption><strong>접근 오류</strong>페이지를 찾을 수 없을 때 이유와 확인 버튼을 안내합니다.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="chapter" id="system" aria-labelledby="system-title">
+          <p class="chapter__label">06 — Design System</p>
+          <h2 class="chapter__title" id="system-title">복잡한 상태를 일관되게 표현하는 UI 시스템</h2>
+          <p class="chapter__text">타이포그래피, 컬러, 버튼, 탭, 배지, 미션 리스트, 피버타임 카드의 공통 규칙을 정의했습니다.</p>
+          <dl class="ow-rows">
+            <div><dt>Typography</dt><dd>Pretendard</dd></div>
+            <div><dt>Components</dt><dd>Button, Tab, Badge, Mission List</dd></div>
+            <div><dt>Interaction</dt><dd>FEVER TIME Card, Progress, Countdown</dd></div>
+            <div><dt>Icons</dt><dd>탐색, 상태, 안내 아이콘</dd></div>
+          </dl>
+          <h3 class="chapter__sub">Colors</h3>
+          <h4 class="ds-h">Primary &amp; Semantic</h4>
+          <ul class="ds-scale">
+            <li tabindex="0"><i style="background:#5A48BF" aria-hidden="true"></i><b>Primary</b><code>#5A48BF</code></li>
+            <li tabindex="0"><i style="background:#1C0F62" aria-hidden="true"></i><b>Navy</b><code>#1C0F62</code></li>
+            <li tabindex="0"><i style="background:#D6D0F6" aria-hidden="true"></i><b>Purple 100</b><code>#D6D0F6</code></li>
+            <li tabindex="0"><i style="background:#F0EDFE" aria-hidden="true"></i><b>Purple 50</b><code>#F0EDFE</code></li>
+            <li tabindex="0"><i style="background:#EF3E41" aria-hidden="true"></i><b>Danger</b><code>#EF3E41</code></li>
+          </ul>
+          <h4 class="ds-h">Neutral</h4>
+          <ul class="ds-scale">
+            <li tabindex="0"><i style="background:#F4F4F4" aria-hidden="true"></i><b>Gray 100</b><code>#F4F4F4</code></li>
+            <li tabindex="0"><i style="background:#999999" aria-hidden="true"></i><b>Gray 400</b><code>#999999</code></li>
+            <li tabindex="0"><i style="background:#666666" aria-hidden="true"></i><b>Gray 500</b><code>#666666</code></li>
+            <li tabindex="0"><i style="background:#333333" aria-hidden="true"></i><b>Gray 700</b><code>#333333</code></li>
+          </ul>
+        </section>
+
+        <section class="chapter" id="reflection" aria-labelledby="reflection-title">
+          <p class="chapter__label">07 — Implementation</p>
+          <h2 class="chapter__title" id="reflection-title">디자인 의도를 실제 인터랙션으로 구현</h2>
+          <p class="chapter__text">디자인한 인터랙션을 HTML, CSS, JavaScript로 직접 퍼블리싱하고 QA까지 진행했습니다.</p>
+          <ul class="chapter__list">
+            <li>참여할 때마다 게이지가 10%씩 차고, 진행률에 따라 색이 달라집니다.</li>
+            <li>100%가 되면 폭죽 효과와 함께 FEVER TIME ON 화면으로 전환됩니다.</li>
+            <li>남은 시간에 따라 활성화, 종료 임박, 종료, 준비 중 상태로 자동 전환됩니다.</li>
+          </ul>
+
+          <h3 class="chapter__sub">구현 결과물</h3>
+          <div class="buttons">
+            <a class="button button--external" href="https://ojy19922-creator.github.io/game/" target="_blank" rel="noopener noreferrer">데모 체험하기</a>
+          </div>
+        </section>
+        <div class="buttons">
+          <a class="button" href="projects.html">프로젝트 목록 보기</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 공통 Footer: 모든 페이지에서 같은 구조를 써요 -->
+  <footer class="container footer">
+    <div class="footer__inner">
+      <p class="footer__copy">© 2026 O Haet sal. All rights reserved.</p>
+      <div class="footer__contact">
+        <p class="footer__heading">Contact</p>
+        <ul class="footer__links">
+          <li><a class="footer__link" href="mailto:ojhope14@naver.com">ojhope14@naver.com</a></li>
+          <!-- LinkedIn 프로필 주소가 생기면 href="주소" target="_blank" rel="noopener" 를 넣어 주세요 -->
+          <li><a class="footer__link">LinkedIn <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script>
+    /* 읽고 있는 챕터를 목차에 표시해요 */
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('.detail__toc a'));
+      var chapters = links.map(function (link) { return document.getElementById(link.getAttribute('href').slice(1)); });
+      var waiting = false;
+      function draw() {
+        waiting = false;
+        var now = 0;
+        chapters.forEach(function (chapter, i) { if (chapter.getBoundingClientRect().top <= 160) now = i; });
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) now = chapters.length - 1;
+        links.forEach(function (link, i) {
+          if (i === now) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        });
+      }
+      function ask() { if (!waiting) { waiting = true; requestAnimationFrame(draw); } }
+      window.addEventListener('scroll', ask, { passive: true });
+      window.addEventListener('resize', ask);
+      draw();
+    })();
+    /* 이미지 확대(Lightbox): data-zoom을 붙인 이미지에만 켜져요 */
+    (function () {
+      var images = document.querySelectorAll('img[data-zoom]');
+      if (!images.length || !window.HTMLDialogElement) return;
+      var dialog = document.createElement('dialog');
+      dialog.className = 'lightbox';
+      dialog.setAttribute('aria-label', '이미지 확대 보기');
+      dialog.innerHTML = '<button type="button" class="lightbox__close" aria-label="닫기" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img alt="">';
+      document.body.appendChild(dialog);
+      var full = dialog.querySelector('img');
+
+      Array.prototype.forEach.call(images, function (image) {
+        var trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'zoom';
+        image.replaceWith(trigger);
+        trigger.appendChild(image);
+        trigger.insertAdjacentHTML('beforeend', '<span class="zoom__cover"><span class="zoom__hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M20 20l-4-4M8 11h6M11 8v6"/></svg>Click to zoom</span></span>');
+        trigger.addEventListener('click', function () {
+          full.src = image.currentSrc || image.src;
+          full.alt = image.alt;
+          document.documentElement.classList.add('is-zoom-open');
+          dialog.showModal();
+        });
+      });
+
+      /* ESC는 dialog가 처리하고, 어두운 배경이나 닫기 버튼을 눌러도 닫혀요 */
+      dialog.addEventListener('click', function (event) { if (event.target !== full) dialog.close(); });
+      dialog.addEventListener('close', function () { document.documentElement.classList.remove('is-zoom-open'); });
+    })();
+  </script>
+  <script>
+    /* 피버타임 영상: 화면에 보일 때만 재생하고, 버튼으로 멈출 수 있어요. 동작 줄이기 설정이면 자동 재생하지 않아요 */
+    (function () {
+      var box = document.querySelector('.ow-video');
+      if (!box) return;
+      var video = box.querySelector('video');
+      var button = box.querySelector('.ow-video__toggle');
+      var stopped = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function play() { var p = video.play(); if (p) p.catch(function () {}); }
+      function label() { button.textContent = video.paused ? '재생' : '일시정지'; }
+      button.hidden = false;
+      label();
+      video.addEventListener('play', label);
+      video.addEventListener('pause', label);
+      button.addEventListener('click', function () {
+        stopped = !video.paused;
+        if (stopped) video.pause(); else play();
+      });
+      if (!window.IntersectionObserver) return;
+      new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { if (!stopped) play(); }
+        else video.pause();
+      }, { threshold: .3 }).observe(video);
+    })();
+  </script>
+  <script src="js/scroll-top.js"></script>
+  <script src="js/project-nav.js"></script>
+</body>
+</html>

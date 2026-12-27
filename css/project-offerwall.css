@@ -1,0 +1,71 @@
+@charset "UTF-8";
+
+/* ---------- 게임 적립 오퍼월 상세 페이지 전용 (style.css, detail.css 다음에 연결) ---------- */
+
+/* 이미지 칸, 데모 버튼, 전략 표, 3칸 화면, 모바일 프레임, 컬러칩 */
+.detail-page .media { padding: 16px; text-align: center; }
+.detail-page .ow-demo { margin-top: 24px; }
+.detail-page .ow-demo + .ow-hero { margin-top: 24px; }
+.detail-page .ow-rows { margin: var(--gap-media, 24px) 0 0; border-top: 1px solid var(--line); }
+.detail-page .ow-rows > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 4px 16px; padding: 16px 0; border-bottom: 1px solid var(--line); font: 400 .875rem/1.375rem var(--font-sans); }
+.detail-page .ow-rows dt { color: #0c131b; font-weight: 600; }
+.detail-page .ow-rows dd { margin: 0; color: var(--text-body); }
+.detail-page .ow-rows strong { display: block; color: #0c131b; }
+@media (max-width: 640px) {
+  .detail-page .ow-rows > div { grid-template-columns: minmax(0, 1fr); }
+}
+.detail-page .ow-device .dv-panel { margin-top: 0; }
+.detail-page .ow-device .dv-dots i:nth-child(1) { background: #FF5F57; }
+.detail-page .ow-device .dv-dots i:nth-child(2) { background: #FEBC2E; }
+.detail-page .ow-device .dv-dots i:nth-child(3) { background: #28C840; }
+.detail-page .ow-device .dv-panel .dv-screen { height: 400px; aspect-ratio: auto; overflow-x: hidden; overflow-y: auto; }
+.detail-page .ow-device .dv-screen:focus-visible { outline: 2px solid #171717; outline-offset: -2px; }
+.detail-page .ow-device .dv-screen img { display: block; }
+.detail-page .ow-device .dv-screen::-webkit-scrollbar { width: 6px; }
+.detail-page .ow-device .dv-screen::-webkit-scrollbar-track { background: transparent; }
+.detail-page .ow-device .dv-screen::-webkit-scrollbar-thumb { border-radius: 999px; background: #c9cdd2; }
+@supports not selector(::-webkit-scrollbar) {
+  .detail-page .ow-device .dv-screen { scrollbar-width: thin; scrollbar-color: #c9cdd2 transparent; }
+}
+.detail-page .ds-h { margin: var(--gap-media, 24px) 0 0; color: #0c131b; font: 600 .875rem/1.25rem var(--font-sans); }
+.detail-page .ds-scale { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 44px) / 12); gap: 4px; margin-top: 12px; }
+.detail-page .ds-scale li { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; border-radius: 4px; font: 400 .6875rem/1rem var(--font-sans); text-align: center; }
+.detail-page .ds-scale li:focus-visible { outline-offset: 2px; }
+.detail-page .ds-scale i { align-self: stretch; height: 36px; margin-bottom: 4px; border: 1px solid rgba(0, 0, 0, .08); border-radius: 4px; }
+.detail-page .ds-scale b { color: #0c131b; font-weight: 500; }
+.detail-page .ds-scale code { position: absolute; bottom: calc(100% + 6px); left: 50%; z-index: 2; transform: translateX(-50%); padding: 4px 8px; border-radius: var(--radius-s); background: var(--text); color: #fff; font: 400 .75rem/1.125rem ui-monospace, Consolas, monospace; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 180ms ease; }
+.detail-page .ds-scale li:first-child code { left: 0; transform: none; }
+.detail-page .ds-scale li:last-child code { left: auto; right: 0; transform: none; }
+.detail-page .ds-scale li:hover code, .detail-page .ds-scale li:focus code { opacity: 1; }
+.detail-page .ow-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: var(--gap-media, 24px); }
+.detail-page .ow-tile { aspect-ratio: auto; margin-top: 0; padding: 8px; }
+.detail-page .ow-tile img { display: block; width: 100%; max-width: 280px; height: auto; border-radius: 8px; }
+@media (max-width: 640px) {
+  .detail-page .ow-trio { grid-template-columns: minmax(0, 296px); justify-content: center; }
+}
+
+/* 벤치마킹 4장: 같은 높이로 위쪽만 보여주고, 누르면 전체가 열려요 */
+.detail-page .ow-refs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; aspect-ratio: auto; padding: 16px; }
+.detail-page .ow-refs .zoom { min-width: 0; }
+.detail-page .ow-refs img { display: block; width: 100%; height: auto; aspect-ratio: 364 / 720; border-radius: 8px; object-fit: cover; object-position: top; }
+
+/* 화면 아래 설명 */
+.detail-page .ow-fig { min-width: 0; margin: 0; }
+.detail-page .ow-fig figcaption { margin-top: 12px; color: var(--text-sub-strong); font: 400 .8125rem/1.25rem var(--font-sans); }
+.detail-page .ow-fig strong { display: block; margin-bottom: 2px; color: #0c131b; font: 600 .875rem/1.25rem var(--font-sans); }
+.detail-page .ow-states { row-gap: 24px; }
+
+/* 피버타임 영상: 쇼핑플러스와 같은 모바일 프레임 */
+.detail-page .ow-video .dv-panel { width: min(100%, 320px); }
+.detail-page .ow-video .dv-panel .dv-screen { height: auto; overflow: hidden; }
+.detail-page .ow-video video { display: block; width: 100%; height: auto; aspect-ratio: 600 / 1010; background: #f0f0f0; }
+.detail-page .ow-video__toggle { margin-left: auto; padding: 4px 8px; border: 0; background: none; color: var(--text-sub-strong); font: 500 .75rem/1rem var(--font-sans); cursor: pointer; }
+.detail-page .ow-video__toggle:focus-visible { outline: 2px solid #171717; outline-offset: 0; }
+.detail-page .ow-cap { margin: 12px 0 0; color: var(--text-sub-strong); font: 400 .8125rem/1.25rem var(--font-sans); text-align: center; }
+
+@media (max-width: 640px) {
+  .detail-page .ow-refs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* 컬러 이름이 겹치지 않는 최소 너비 */
+.detail-page .ds-scale { grid-auto-columns: max(56px, calc((100% - 44px) / 12)); }

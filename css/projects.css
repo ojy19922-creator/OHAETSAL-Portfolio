@@ -1,0 +1,115 @@
+@charset "UTF-8";
+
+/* ---------- 프로젝트 목록: 제목은 스크롤되고 카드만 차례로 쌓여요 ---------- */
+.projects-page {
+  --accent: #d97706;   /* 홈 그래픽의 주황 포인트 */
+  --card-min: 480px;
+  --peek: 48px;        /* 뒤로 겹친 카드가 올라오는 자리: 16px × 3단계 */
+  --pin: calc(var(--header) + 48px + var(--peek));   /* 카드가 고정되는 위치 */
+}
+/* 왼쪽 목차가 보이는 화면에서는 고정된 카드의 중심을 목차 중심(화면 50%)에 맞춰요 */
+@media (min-width: 1120px) and (min-height: 656px) {
+  .projects-page { --pin: calc(50vh - var(--card-min) / 2); }
+}
+/* 본문 너비는 GNB와 같은 공통 컨테이너(880px)를 그대로 써요 */
+.projects-page main.container { overflow-x: clip; }
+.deck {
+  --size: var(--card-min);
+  padding-top: 80px;
+}
+.work-intro { margin-bottom: 48px; }
+.work-intro__title { font: 600 2.25rem/2.875rem var(--font-sans); letter-spacing: var(--tracking-title); }
+.work-intro__desc { margin-top: 4px; color: var(--text-body); font: var(--type-body-lg); letter-spacing: var(--tracking-body); }
+
+/* 다음 카드가 화면 아래에 숨어 있도록 사이를 벌려요 */
+.stack { display: grid; gap: calc(100vh - var(--pin) - var(--size) + 32px); }
+.stack__item { position: sticky; top: var(--pin); height: var(--size); }
+
+.card { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 32px; height: 100%; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--surface); box-shadow: 0 4px 16px rgba(23, 33, 43, .05); will-change: transform; }
+.card__text { display: flex; flex-direction: column; align-items: flex-start; }
+.card__count { color: var(--text-sub); font: var(--type-body-sm); font-variant-numeric: tabular-nums; }
+.card__count strong { color: var(--text); font-weight: 600; }
+.stack__item.is-current .card__count strong { color: var(--accent); }
+.card__name { margin-top: 28px; font: var(--type-body-md); font-weight: 600; letter-spacing: var(--tracking-body); }
+.card__title { margin-top: 8px; font: var(--type-h3); letter-spacing: var(--tracking-title); }
+.card__meta { margin-top: 12px; color: var(--text-sub); font: var(--type-body-sm); letter-spacing: var(--tracking-body); }
+.card__when { margin-top: auto; color: var(--text-sub); font: var(--type-body-sm); letter-spacing: var(--tracking-body); }
+.card__more { flex: none; margin-top: 12px; }
+.card:focus-visible .card__more::after { width: 14px; margin-left: 8px; opacity: 1; transform: translateX(0); }
+@media (hover: hover) { .card:hover .card__more::after { width: 14px; margin-left: 8px; opacity: 1; transform: translateX(0); } }
+
+/* 이미지 칸: 옅은 색 위에 화면을 크게 놓고 오른쪽 아래로 잘라요 */
+.card__shot { min-width: 0; min-height: 0; overflow: hidden; border-radius: var(--radius-m); background: var(--tint); }
+.card__shot > * { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; }
+.card__shot > img { object-fit: cover; object-position: left top; transform-origin: left top; transition: transform 600ms cubic-bezier(.22, 1, .36, 1); }
+.shot { font-family: var(--font-sans); transform-origin: left top; transition: transform 600ms cubic-bezier(.22, 1, .36, 1); }
+.card:hover .shot:not(.tile), .card:hover .card__shot > img { transform: scale(1.02); }
+/* 보여줄 게 여러 개인 카드는 칸을 나눠요 */
+.card__shot--three, .card__shot--five { display: grid; gap: 10px; border-radius: 0; background: none; }
+.card__shot--three > *, .card__shot--five > * { border-radius: var(--radius-m); }
+.card__shot--three { grid-template: repeat(2, minmax(0, 1fr)) / minmax(0, 1.25fr) minmax(0, 1fr); }
+.card__shot--three > :first-child { grid-row: span 2; }
+.card__shot--five { grid-template: repeat(2, minmax(0, 1fr)) / repeat(6, minmax(0, 1fr)); }
+.card__shot--five > * { grid-column: span 2; }
+.card__shot--five > :nth-child(-n + 2) { grid-column: span 3; }
+.card__shot--five > img { object-fit: cover; object-position: center; }
+.card__shot--five > img:nth-child(2) { object-position: left center; }
+
+/* ---------- 왼쪽 목차: 평소에는 아이콘, 올리면 프로젝트 이름 ---------- */
+.index { --ease: 300ms cubic-bezier(.22, 1, .36, 1); position: fixed; top: 50%; left: 40px; z-index: 5; transform: translateY(-50%); }
+.index__list { display: flex; flex-direction: column; gap: 16px; width: 72px; padding: 12px; overflow: hidden; border: 1px solid #f0f1f2; border-radius: 36px; background: #ffffff; box-shadow: 0 2px 8px rgba(23, 33, 43, .03); transition: width var(--ease), border-radius var(--ease), box-shadow var(--ease); }
+.index.is-open .index__list { width: 280px; border-radius: 24px; box-shadow: 0 4px 16px rgba(23, 33, 43, .05); }
+.index__link { display: flex; align-items: center; gap: 16px; height: 48px; padding: 0 13px; overflow: hidden; border-radius: 14px; color: #cacbcd; font: 500 .875rem/1.25rem var(--font-sans); letter-spacing: var(--tracking-body); white-space: nowrap; transition: background-color var(--ease), color var(--ease); }
+.index__icon { flex: none; width: 20px; height: 20px; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+.index li:nth-child(1) { --icon: url("../imgs/icon1.svg"); }
+.index li:nth-child(2) { --icon: url("../imgs/icon2.svg"); }
+.index li:nth-child(3) { --icon: url("../imgs/icon3.svg"); }
+.index li:nth-child(4) { --icon: url("../imgs/icon4.svg"); }
+.index li:nth-child(5) { --icon: url("../imgs/icon5.svg"); }
+.index li:nth-child(6) { --icon: url("../imgs/icon6.svg"); }
+.index__name { flex: none; opacity: 0; transition: opacity var(--ease); }
+.index.is-open .index__name { opacity: 1; }
+.index__link:hover, .index__link:focus-visible, .index__link[aria-current] { background: #f3f3f3; color: #0c131b; font-weight: 600; }
+.index__link:focus-visible { outline-offset: -2px; }
+.index__link:focus:not(:focus-visible) { outline: none; }
+
+/* 880px 본문은 1120px 이상에서 메뉴(40 + 72px)와 겹치지 않아요. 더 좁으면 메뉴를 숨겨요 */
+@media (max-width: 1119px), (max-height: 655px) { .index { display: none; } }
+
+/* 하단: 이메일 버튼만 남겨 여백을 줄여요 */
+.projects-page .contact { padding-block: 64px 96px; }
+.projects-page .contact .buttons { margin-top: 0; }
+
+@media (max-width: 720px) {
+  .deck { --size: clamp(460px, 100vh - var(--pin) - 16px, 600px); padding-top: 48px; }
+  .work-intro__title { font: var(--type-h3); }
+  .work-intro__desc { font: var(--type-body-md); }
+  .card { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 16px; padding: 16px; }
+  .card__name { margin-top: 12px; }
+  .card__title { margin-top: 4px; font: var(--type-h4); }
+  .card__meta { margin-top: 8px; }
+  .card__when { display: none; }
+  .card__more { height: 44px; margin-top: 8px; }
+}
+/* 세로가 아주 짧은 화면에서는 겹치지 않고 차례로 보여줘요 */
+@media (max-height: 655px) {
+  .stack { gap: 24px; }
+  .stack__item { position: static; height: 600px; }
+}
+/* PC·태블릿: 카드는 최소 480px, 글이 길면 늘어나요 */
+@media (min-width: 721px) {
+  .stack__item { height: auto; }
+  .card { height: auto; min-height: var(--card-min); }
+  .card__shot { contain: size; }   /* 예시 그림의 원래 크기가 카드 높이를 키우지 않게 해요 */
+  .projects-page .card__shot.card__shot--mockup { aspect-ratio: 3 / 2; }   /* 원본 1536×1024 */
+}
+/* PC·태블릿: 첫 화면에서 카드 사이가 80px로 보이게 해요.
+   큰 화면에서는 첫 카드가 고정 위치까지 내려오는 만큼 더해요. 206px = 타이틀 영역(첫 카드 원래 위치 - GNB) */
+@media (min-width: 721px) and (min-height: 656px) {
+  .stack { gap: calc(80px + max(0px, var(--pin) - var(--header) - 206px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card { transform: none !important; }
+  .card:hover .shot, .card:hover .card__shot > img { transform: none; }
+  .index, .index * { transition: none !important; }
+}

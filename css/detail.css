@@ -1,0 +1,165 @@
+@charset "UTF-8";
+
+/* ---------- 프로젝트 상세 (.detail-page 전용) ---------- */
+.detail-page .detail { max-width: calc(1040px + var(--gutter) * 2); }
+/* 상단 영역은 GNB 콘텐츠 너비에 맞춰 가운데 정렬해요 */
+.detail-page { --gap-chapter: 72px; --gap-section: 32px; --gap-media: 24px; --gap-title: 16px; --gap-text: 8px; --gap-sub: 4px; }
+.detail__head { max-width: var(--container); margin-inline: auto; padding-top: 48px; }
+.detail__back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #646970; font: 400 .875rem/1.25rem var(--font-sans); transition: color 280ms ease-out; }
+.detail__back-icon { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; flex: none; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); transition: border-color 280ms ease-out, transform 280ms ease-out, box-shadow 280ms ease-out; }
+.detail__back-icon svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+/* 홈 버튼과 같은 280ms ease-out, 같은 호버 그림자 */
+@media (hover: hover) {
+  .detail__back:hover { color: #0c131b; }
+  .detail__back:hover .detail__back-icon { border-color: #0c131b; transform: scale(1.06); box-shadow: 0 4px 12px rgba(0, 0, 0, .10); }
+}
+.detail__back:focus-visible { color: #0c131b; }
+.detail__back:focus-visible .detail__back-icon { border-color: #0c131b; transform: scale(1.06); box-shadow: 0 4px 12px rgba(0, 0, 0, .10); }
+@media (prefers-reduced-motion: reduce) { .detail__back .detail__back-icon { transform: none !important; } }
+.detail__title { margin-top: 32px; font: 600 2rem/2.5rem var(--font-sans); letter-spacing: var(--tracking-title); }        /* 32/600 */
+.detail__intro { margin-top: 16px; max-width: 720px; color: var(--text-body); font: 400 1rem/1.625rem var(--font-sans); }
+.detail__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.detail__tags li { padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; font: 400 .75rem/1.125rem var(--font-sans); }
+.detail__summary { margin: 32px 0 0; border-top: 1px solid var(--line); font: 400 .875rem/1.375rem var(--font-sans); }
+.detail__summary div { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.detail__summary dt { color: var(--text-sub); }
+.detail__summary dd { margin: 0; color: #0c131b; }
+@media (max-width: 640px) { .detail__summary div { grid-template-columns: minmax(0, 1fr); } }
+/* 원본 비율 그대로 보여줘 잘리지 않아요 */
+.detail__hero { height: auto; margin-top: 48px; border-radius: 12px; }
+
+.detail__layout { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 40px; margin: 64px auto 0; }
+.detail__side { min-width: 0; }
+.detail__side-title { margin: 0 0 12px; font: 500 .75rem/1.125rem var(--font-sans); color: var(--blue-gray); }
+.detail__info { display: flex; flex-direction: column; gap: 24px; margin: 0 0 24px; padding-bottom: 24px; border-bottom: 1px solid var(--line); font: 400 .875rem/1.375rem var(--font-sans); }
+.detail__info dt { margin-bottom: 4px; color: var(--text-sub); }
+.detail__info dd { margin: 0; color: #0c131b; font-weight: 500; }
+.detail__sub { display: block; color: var(--text-sub); font-weight: 400; }
+.detail__status::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: #d97706; vertical-align: middle; }
+.detail__tools { display: flex; gap: 10px; }
+.detail__tool { position: relative; display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; border: 1px solid #e8e9eb; border-radius: 10px; background: #ffffff; transition: background-color var(--motion); }
+.detail__tool:hover, .detail__tool:focus-visible { background: #f5f6f7; }
+.detail__tool img { width: 22px; height: 22px; object-fit: contain; }
+.detail__tool::after { content: attr(data-name); content: attr(data-name) / ""; position: absolute; top: calc(100% + 6px); left: 50%; z-index: 2; transform: translateX(-50%); padding: 4px 8px; border-radius: var(--radius-s); background: var(--text); color: #fff; font: 400 .75rem/1.125rem var(--font-sans); white-space: nowrap; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--motion), visibility var(--motion); }
+.detail__tool:hover::after, .detail__tool:focus-visible::after { opacity: 1; visibility: visible; }
+/* 메타 정보는 함께 스크롤되고 목차만 따라와요. 본문이 끝나면 함께 풀려요 */
+.detail__toc { position: sticky; top: calc(var(--header) + 32px); }
+/* 세로선은 ::before로 그려 호버 배경의 둥근 모서리와 따로 놀아요 */
+.detail__toc a { position: relative; display: flex; align-items: center; height: 34px; padding: 0 10px 0 12px; border-radius: 6px; color: #85898e; font: 400 .875rem/1.25rem var(--font-sans); white-space: nowrap; transition: background-color 180ms ease, color 180ms ease; }
+.detail__toc a::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: #dfe2e5; }
+.detail__toc a:hover, .detail__toc a:focus-visible { background: #edeff1; color: #0c131b; }
+.detail__toc a:focus-visible { outline-offset: -2px; }
+.detail__toc a[aria-current] { color: #0c131b; font-weight: 600; }
+.detail__toc a[aria-current]::before { background: #d97706; }   /* 주황 포인트 */
+
+.chapter { scroll-margin-top: 8px; }   /* html의 scroll-padding-top에 더해 GNB를 피해요 */
+.chapter + .chapter { margin-top: var(--gap-chapter); }
+.chapter__label { color: var(--blue-gray); font: 500 .75rem/1.125rem var(--font-sans); }
+.chapter__title { margin-top: 8px; font: 600 1.5rem/2rem var(--font-sans); letter-spacing: var(--tracking-title); }         /* 24/600 */
+.chapter__text { margin-top: var(--gap-title); max-width: 720px; color: var(--text-body); font: 400 1rem/1.625rem var(--font-sans); } /* 16/26 */
+.chapter__text + .chapter__text { margin-top: var(--gap-text); }
+.chapter__sub { margin: var(--gap-section) 0 0; font: 600 1.125rem/1.75rem var(--font-sans); letter-spacing: var(--tracking-title); }   /* 18/600 */
+.chapter__sub + .chapter__text { margin-top: var(--gap-sub); }
+.chapter__media, .chapter__playground { margin-top: var(--gap-media); border-radius: 12px; }
+.chapter__media { aspect-ratio: 16 / 10; }
+.chapter__playground { min-height: 320px; border: 1px dashed var(--line); background: var(--surface); }
+.detail-page .chapter__list { max-width: 720px; margin-top: 16px; padding-left: 20px; list-style: disc; color: var(--text-body); font: 400 1rem/1.625rem var(--font-sans); }
+.detail-page .chapter__list li + li { margin-top: 8px; }
+
+/* 캡처: 원본 비율 그대로, 원본보다 크게 늘리지 않아요 */
+.detail-page .chapter__shot { margin: var(--gap-media) 0 0; }
+.detail-page .chapter__shot img { width: auto; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+.detail-page .chapter__compare .chapter__shot + .chapter__shot { margin-top: 24px; }
+.detail-page .chapter__tag { margin-bottom: 8px; color: #0c131b; font: 600 .875rem/1.25rem var(--font-sans); }
+.detail-page .chapter__caption { margin-top: 8px; color: var(--text-sub-strong); font: 400 .8125rem/1.25rem var(--font-sans); }
+
+/* 요금제 Before / After 전용: 두 열의 라벨·이미지 칸·캡션 시작선을 맞춰요 */
+.detail-page .chapter__compare--plan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: var(--gap-media); }
+.detail-page .chapter__compare--plan .chapter__shot { margin: 0; }
+.detail-page .chapter__compare--plan .chapter__shot + .chapter__shot { margin-top: 0; }
+.detail-page .chapter__compare--plan img { width: 100%; height: auto; aspect-ratio: 1 / 1; padding: 16px; border: 0; border-radius: 12px; background: #f3f4f6; object-fit: contain; object-position: center; }
+@media (max-width: 640px) {
+  .detail-page .chapter__compare--plan { grid-template-columns: minmax(0, 1fr); }
+  .detail-page .chapter__compare--plan img { aspect-ratio: auto; }
+}
+
+/* 비교표: 좁은 화면에서는 표만 가로로 넘겨요 */
+.detail-page .chapter__table { margin-top: var(--gap-media); overflow-x: auto; }
+.detail-page .chapter__table table { width: 100%; min-width: 560px; border-collapse: collapse; text-align: left; font: 400 .875rem/1.375rem var(--font-sans); }
+.detail-page .chapter__table th, .detail-page .chapter__table td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+.detail-page .chapter__table thead th { color: var(--blue-gray); font-weight: 500; font-size: .75rem; }
+.detail-page .chapter__table tbody th { width: 20%; color: #0c131b; font-weight: 600; }
+.detail-page .chapter__table td { color: var(--text-body); }
+.detail-page .chapter__table .is-pending { color: var(--text-sub); }
+
+.detail__body > .buttons { margin-top: var(--gap-chapter); }
+
+/* 높이가 충분하면 정보와 목차가 함께 고정되고, 낮으면 목차만 따라와요 */
+@media (min-width: 861px) and (min-height: 820px) {
+  .detail__side { position: sticky; top: calc(var(--header) + 16px); align-self: start; }
+  .detail__toc { position: static; }
+  .detail__info { gap: 14px; margin-bottom: 16px; padding-bottom: 16px; }
+  .detail__info dt { margin-bottom: 0; }
+  .detail__side-title { margin-bottom: 8px; }
+  .detail__toc a { height: 30px; }
+}
+
+@media (max-width: 860px) {
+  .detail__layout { grid-template-columns: minmax(0, 1fr); gap: 48px; margin-top: 48px; }
+  .detail__toc { position: static; }
+}
+@media (max-width: 640px) {
+  .detail__head { padding-top: 24px; }
+  .detail-page { --gap-chapter: 56px; }
+}
+
+/* 상세페이지 정렬: 상단 영역과 아래 2열 모두 GNB 콘텐츠 너비에 맞춰요 */
+.detail-page .detail { max-width: none; }
+.detail-page .detail__layout { max-width: var(--container); }
+
+/* 기기별 미리보기 */
+.detail-page .dv { margin-top: 32px; }
+.detail-page .dv-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.detail-page .dv-tab { gap: 8px; height: 44px; padding-inline: 16px; cursor: pointer; }
+.detail-page .dv-tab::after { display: none; }
+.detail-page .dv-tab svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.detail-page .dv-tab[aria-selected="true"] { border-color: #383838; background: linear-gradient(#303030, #111111) border-box; color: #fff; }
+.detail-page .dv-panel { margin: 16px auto 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); animation: dv-fade 300ms ease-out; }
+.detail-page .dv-panel[hidden] { display: none; }
+.detail-page .dv-panel--tablet { width: min(100%, max(53.333%, 360px)); }
+.detail-page .dv-panel--mobile { width: min(100%, max(26.042%, 240px)); }
+.detail-page .dv-bar { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-bottom: 1px solid var(--line); color: var(--text-sub); font: 400 .75rem/1.125rem var(--font-sans); white-space: nowrap; }
+.detail-page .dv-dots { display: flex; gap: 4px; }
+.detail-page .dv-dots i { width: 8px; height: 8px; border-radius: 50%; background: #d5d8db; }
+.detail-page .dv-screen .media { aspect-ratio: 16 / 10; border-radius: 0; padding: 8px; text-align: center; }
+.detail-page .dv-panel--tablet .media { aspect-ratio: 3 / 4; }
+.detail-page .dv-panel--mobile .media { aspect-ratio: 9 / 19; }
+.detail-page .dv-screen img { width: 100%; height: auto; }
+/* 전체 페이지 캡처에서 서비스 화면 윗부분만 보여줘요 (원본 픽셀 기준 x, y, 너비, 높이) */
+.detail-page .dv-screen:has(img) { overflow: hidden; }
+.detail-page .dv-panel--desktop .dv-screen:has(img) { aspect-ratio: 1490 / 1240; }   /* 536, 254, 1490×1240 */
+.detail-page .dv-panel--desktop .dv-screen img { width: calc(2059 / 1490 * 100%); max-width: none; margin: calc(-254 / 1490 * 100%) 0 0 calc(-536 / 1490 * 100%); }
+.detail-page .dv-panel--tablet .dv-screen:has(img) { aspect-ratio: 882 / 1290; }     /* 84, 251, 882×1290 */
+.detail-page .dv-panel--tablet .dv-screen img { width: calc(998 / 882 * 100%); max-width: none; margin: calc(-251 / 882 * 100%) 0 0 calc(-84 / 882 * 100%); }
+.detail-page .dv-panel--mobile .dv-screen:has(img) { aspect-ratio: 393 / 1520; }     /* 0, 0, 393×1520 */
+@keyframes dv-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .detail-page .dv-panel { animation: none; } }
+
+/* 비교 팝업만 조금 작게 가운데 두고, 캡션은 이미지 왼쪽에 맞춰요 */
+.detail-page .chapter__shot--popup { width: 85%; max-width: 680px; margin-inline: auto; }
+.detail-page .chapter__shot--popup img { width: 100%; }
+
+/* 이미지 확대(Lightbox): 이미지는 그대로 두고 위에 덮개만 얹어요 */
+.zoom { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 12px; background: none; font: inherit; color: inherit; cursor: zoom-in; }
+.zoom__cover { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: inherit; background: rgba(0, 0, 0, .15); opacity: 0; transition: opacity 200ms ease; }
+.zoom__hint { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: #171717; color: #fff; font: 600 .8125rem/1.25rem var(--font-sans); white-space: nowrap; }
+.zoom__hint svg, .lightbox__close svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { .zoom:hover .zoom__cover { opacity: 1; } }
+.zoom:focus-visible .zoom__cover { opacity: 1; }
+.lightbox { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; overflow: hidden; overscroll-behavior: contain; touch-action: pinch-zoom; }
+.lightbox[open] { display: flex; align-items: center; justify-content: center; }
+.lightbox::backdrop { background: rgba(0, 0, 0, .8); }
+.lightbox img { width: auto; height: auto; max-width: 90vw; max-height: 90vh; max-height: 90dvh; object-fit: contain; }
+.lightbox__close { position: fixed; top: 16px; right: 16px; z-index: 1; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #171717; cursor: pointer; }
+.lightbox__close:focus-visible { outline-color: #fff; }
+html.is-zoom-open { overflow: hidden; scrollbar-gutter: stable; }
